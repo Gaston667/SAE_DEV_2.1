@@ -20,7 +20,7 @@ public class Controleur implements KeyListener{
 
     private void rencontre(int xNew, int yNew){
         // Verifions que les cordonne sont dans les limites (dans le plateau)
-        if ((xNew >= 3) || (xNew < 0) || (yNew >= 3) || (yNew < 3)) {
+        if ((xNew >= 3) || (xNew < 0) || (yNew >= 3) || (yNew < 0)) {
             return;
         }
 
@@ -40,7 +40,7 @@ public class Controleur implements KeyListener{
             this.xHeros = xNew;
             this.yHeros = yNew;
             
-            // Je MAJ de la position du héros
+            // je déplace le héros vers la nouvelle case
             plateau[this.xNew][this.yNew] = this.hero;
             vue.update(this.hero, this.xHeros, this.yHeros);
 
