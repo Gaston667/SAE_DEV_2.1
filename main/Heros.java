@@ -40,6 +40,23 @@ public class Heros {
 
         /* s'il rencontre un monstre alors le boolean s'active à vrai 
          */
+
+
+        /*
+         * Logique que je propose (plus simple à gérer je pense de mon cote):
+         * Si on veut aller dans une case (controlleur):
+         *          Gestion de case avec monstre:
+         *              On retourne True:
+         *                  - Si le monstre est mort (battue, possibilité de se deplacer)
+         *              On retourne False
+         *                  - Si le monstre est toujour vivant (on se daplace pas)
+         *         Gestion de case autre que monstre:
+         *              On retorne  TRUE si:
+         *                  - si la case destination est OR (gestion niveau du controlleur), POTION, ARME
+         *                  - Aplique la gestion pour potion et sur arme
+         *          
+         * 
+         */
     }
     
 
