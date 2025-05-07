@@ -10,7 +10,7 @@ public abstract class Case {
     public int getValeur(){
         return valeur;
     }
-    public Case newRandomCase(){
+    public static Case newRandomCase(){ // Algassimou a rajouter static ici
         double random = Math.random();
         double bonusRandom = Math.random();
         if (random<50){

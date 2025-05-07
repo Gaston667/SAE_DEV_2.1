@@ -1,6 +1,4 @@
-
-import java.awt.Frame;
-import javax.swing.JFrame;
+import javax.swing.*;
 
 
 public class DonjonInfini {
@@ -38,6 +36,8 @@ public class DonjonInfini {
         fenetre.setLocationRelativeTo(null); // Centrer la fenêtre sur l’écran
         fenetre.add(vue); // ajoute la vue a la fenetre (donc le plateau normalment)
         //fenetre.setContentPane(vue); // Remplace tout le contenu de la fenêtre par vue on verra after. alternative a add(vue) et bien plus propre mais on a aussi le score a afficher
+
+        fenetre.addKeyListener(controleur); // c'est ici qu'on lie le contrôleur
 
         // j'affiche la fenetre 
         fenetre.setVisible(true);

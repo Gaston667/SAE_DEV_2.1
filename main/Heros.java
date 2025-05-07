@@ -1,10 +1,16 @@
-public class Heros {
+public class Heros extends Case { // Algassimou a rajouter l'heritage 
     private int pv;
     private Arme arme;
     public Heros (){
         this.pv = 100; /* Par defaut il a 100pv et peut en accumuler 400 au total */
         this.arme = null; /* Par defaut il n'a pas d'arme */
     }
+
+    @Override // ALgassimou a rajouter cette methode pour pouvoir compiler sont code
+    public String getLabel() {
+        return "Heros"; // Représentation du héros
+    }
+
 
     public int getPv() {
         return pv;

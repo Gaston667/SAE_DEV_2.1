@@ -4,9 +4,9 @@ public class Controleur implements KeyListener{
     private int xHeros;
     private int yHeros;
     private int points;
-    private Heros hero;
-    private Case[][] plateau;
-    private VuePlateau vue;
+    private final Heros hero;
+    private final Case[][] plateau;
+    private final VuePlateau vue;
 
     public Controleur(Heros h, Case[][] pla, VuePlateau v){
         this.hero = h;
@@ -17,7 +17,7 @@ public class Controleur implements KeyListener{
         this.points = 0;
     }
 
-    private void rencontre(int xNew, int yNew){
+    private  void rencontre(int xNew, int yNew){
         // Verifions que les cordonne sont dans les limites (dans le plateau)
         if ((xNew >= 3) || (xNew < 0) || (yNew >= 3) || (yNew < 0)) {
             return;
@@ -40,11 +40,8 @@ public class Controleur implements KeyListener{
             this.yHeros = yNew;
             
             // je déplace le héros vers la nouvelle case
-            plateau[this.xNew][this.yNew] = this.hero;
+            plateau[this.xHeros][this.yHeros] = this.hero;
             vue.update(this.hero, this.xHeros, this.yHeros);
-
-            
-
         }
     }
 
@@ -53,7 +50,7 @@ public class Controleur implements KeyListener{
         int key = e.getKeyCode();
         int X = this.xHeros;
         int Y = this.yHeros;
-        switch (key) {
+        switch (key) { // Trop envie de le transformer en rule switch (java 14+) car vscode me fais chierrrrrr !
             case KeyEvent.VK_LEFT: 
                 X = this.xHeros -1; 
                 break;
@@ -61,16 +58,16 @@ public class Controleur implements KeyListener{
                 X = this.xHeros +1; 
                 break;
             case KeyEvent.VK_DOWN: 
-                Y = this.yHeros -1; 
+                Y = this.yHeros + 1; 
                 break;
             case KeyEvent.VK_UP: 
-                Y = this.yHeros +1; 
+                Y = this.yHeros - 1; 
                 break;
             default:
-                break;
-
-            rencontre(X, Y);
+               System.out.println("Joue un son");
+               return; // Je ne fais rien si la touche n’est pas une flèche. lier une optimisation
         }
+        rencontre(X, Y);       
     }
 
 
