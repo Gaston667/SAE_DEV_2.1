@@ -1,4 +1,5 @@
 import java.awt.event.*;
+import tools.Son;
 
 public class Controleur implements KeyListener{
     private int xHeros;
@@ -43,13 +44,19 @@ public class Controleur implements KeyListener{
             plateau[this.yHeros][this.xHeros]= this.hero;
             vue.update(this.hero, this.yHeros, this.xHeros);
 
-            System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")");
+            System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")"); // debug
 
         }
     }
 
     @Override
     public void keyPressed(KeyEvent e) {
+        
+    }
+
+
+    @Override
+    public void keyReleased(KeyEvent e) {
         int key = e.getKeyCode();
         int X = this.xHeros;
         int Y = this.yHeros;
@@ -67,15 +74,12 @@ public class Controleur implements KeyListener{
                 Y = this.yHeros - 1; 
                 break;
             default:
-               System.out.println("Joue un son");
+                
                return; // Je ne fais rien si la touche n’est pas une flèche. lier une optimisation
         }
+        Son.jouerSon("../assets/son/Calculette_ancienne_touche.wav");
         rencontre(X, Y);       
     }
-
-
-    @Override
-    public void keyReleased(KeyEvent e) {}
 
     @Override
     public void keyTyped(KeyEvent e) {}
