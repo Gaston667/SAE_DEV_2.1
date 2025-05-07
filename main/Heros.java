@@ -11,7 +11,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
         return "Heros"; // Représentation du héros
     }
 
-
+    
     public int getPv() {
         return pv;
     }

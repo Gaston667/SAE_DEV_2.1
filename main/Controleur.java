@@ -23,7 +23,7 @@ public class Controleur implements KeyListener{
             return;
         }
 
-        Case destination = this.plateau[xNew][yNew];
+        Case destination = this.plateau[yNew][xNew];
         
         if (this.hero.rencontrer(destination)) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
             if (destination instanceof Or) {
@@ -32,16 +32,19 @@ public class Controleur implements KeyListener{
             }
 
             // je creer une nouvelle case aléatoire à l'ancienne position
-            plateau[this.xHeros][this.yHeros] = Case.newRandomCase();
-            vue.update(plateau[this.xHeros][this.yHeros], this.xHeros, this.yHeros);
+            plateau[this.yHeros][this.xHeros] = Case.newRandomCase();
+            vue.update(plateau[this.yHeros][this.xHeros], this.xHeros, this.yHeros);
 
             // je MAJ les coordonne du héros
             this.xHeros = xNew;
             this.yHeros = yNew;
             
             // je déplace le héros vers la nouvelle case
-            plateau[this.xHeros][this.yHeros] = this.hero;
-            vue.update(this.hero, this.xHeros, this.yHeros);
+            plateau[this.yHeros][this.xHeros]= this.hero;
+            vue.update(this.hero, this.yHeros, this.xHeros);
+
+            System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")");
+
         }
     }
 
@@ -76,4 +79,5 @@ public class Controleur implements KeyListener{
 
     @Override
     public void keyTyped(KeyEvent e) {}
+
 }
