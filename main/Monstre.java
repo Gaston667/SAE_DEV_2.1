@@ -7,6 +7,8 @@ public class Monstre extends Case {
 
     }
 
+
+    
     @Override
     public String getLabel(){
         return "Monstre";

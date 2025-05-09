@@ -11,8 +11,13 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
         return "Heros"; // Représentation du héros
     }
 
+    @Override
+        public String getLabelPv() {
+        return pv + " PV"; 
+    }
+
     
-    public int getPv() {
+    public int getValeur() {
         return pv;
     }
 
@@ -31,18 +36,38 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
 
     public boolean rencontrer(Case c) {
         if (c instanceof Monstre) {
-            pv -= c.getValeur(); // Le monstre inflige des dégâts
-            return pv > 0; // Retourne vrai si le héros survit
-        } else if (c instanceof Potion) {
-            pv += c.getValeur(); // cumul des pv donné par la potion
-            if (pv > 400){
-                pv = 400;
-            } 
-        } else if (c instanceof Arme) {
-            this.arme = (Arme) c; 
-        } else if (c instanceof Or) {
+            Monstre m = (Monstre) c;
+            int degats = c.getValeur();
+            this.pv -= degats;
+        
+        
+            if (m.getValeur()==0) {
+                return true; // On peut avancer
+            } else {
+                System.out.println("Le monstre est encore en vie.");
+                return false; // On ne peut pas avancer
+            }
+        
+            } else if (c instanceof Potion) {
+                this.pv += c.getValeur();
+                if (this.pv > 400) this.pv = 400;
+        
+                System.out.println("PV du héros : " + this.pv);
+                return true;
+        
+            } else if (c instanceof Arme) {
+                this.arme = (Arme) c;
+                System.out.println("Nouvelle arme acquise : +" + arme.getValeur() + " ATQ");
+                return true;
+        
+            } else if (c instanceof Or) {
+                System.out.println(" Pièces trouvées.");
+                return true;
+            }
+        
+            return true;
         }
-        return true; 
+        
 
         /* s'il rencontre un monstre alors le boolean s'active à vrai 
          */
@@ -66,6 +91,6 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
     }
     
 
-}
+
 
 /* possède une à 0 arme */

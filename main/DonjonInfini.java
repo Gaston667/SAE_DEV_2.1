@@ -23,7 +23,17 @@ public class DonjonInfini {
         plateau[1][1] = hero;
 
         // Creation de la vue;
-        VuePlateau vue =new VuePlateau(); // Peut etre il prend un plateau je sais pas voir avec mathis
+        VuePlateau vue =new VuePlateau(); // Peut etre il prend un plateau je sais pas voir avec mathis : bah ca initialise le plateau non? -chloé 
+
+
+        // ajout de chloé : sinon ca affiche pas dans touyes les cases, onliger de mettre à jour chaque case  
+
+        for (int ligne = 0; ligne < taillePlateau; ligne++) {
+            for (int col = 0; col < taillePlateau; col++) {
+                vue.update(plateau[ligne][col], col, ligne);
+            }
+        }
+
         // On cree le controleur
         Controleur controleur =new Controleur(hero, plateau, vue);
 
