@@ -9,7 +9,7 @@ public class VuePlateau extends JPanel{
         this.setLayout(new GridLayout(3,3));
         this.vuePoints=0;
         this.cases=new VueCase[3][3];
-        
+        // rempli le tableau de VueCase
         for (int i=0;i<3;i++){
             for (int j=0;j<3;j++){
                 cases[i][j]=new VueCase();

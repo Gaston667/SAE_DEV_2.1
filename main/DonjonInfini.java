@@ -30,7 +30,7 @@ public class DonjonInfini {
 
         for (int ligne = 0; ligne < taillePlateau; ligne++) {
             for (int col = 0; col < taillePlateau; col++) {
-                vue.update(plateau[ligne][col], col, ligne);
+                vue.update(plateau[ligne][col], ligne, col);
             }
         }
 
