@@ -13,16 +13,17 @@ public abstract class Case {
     public static Case newRandomCase(){ // Algassimou a rajouter static ici
         double random = Math.random();
         double bonusRandom = Math.random();
-        if (random<50){
+        if (random<0.5){
             return new Monstre();
         } else {
             if (bonusRandom<0.4){
                 return new Or();
-            } else if (bonusRandom<0.75){
+            } else if (bonusRandom<0.3){
                 return new Arme();
             } else {
                 return new Potion();
             }
-        }
     }
+}
+
 }
