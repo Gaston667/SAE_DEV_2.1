@@ -8,6 +8,12 @@ public class Arme extends CaseBonus{
         pv = new Random().nextInt(20)+10;
     }
 
+    //Ajout Mathis pour récupérer la valeur de l'Arme
+    @Override
+    public int getValeur(){
+        return pv;
+    }
+
     @Override
     public String getLabel(){
         return "Arme";
@@ -15,6 +21,6 @@ public class Arme extends CaseBonus{
 
     @Override
     public String getLabelPv() {
-        return "+" + valeur + " PV";
+        return "+" + pv + " PV";
     }
 } 

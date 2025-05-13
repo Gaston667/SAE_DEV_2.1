@@ -5,7 +5,7 @@ public class DonjonInfini {
     public static void main(String[] args) {
         // Je defini uen var pour la taille du plateau
         int taillePlateau = 3;
-        int tailleFen = 500;
+        int tailleFen = 800; //Modification Mathis pour afficher toutes la fenetre
 
         // La premiere chose c'est de creer le hero
         Heros hero =new Heros();

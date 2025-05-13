@@ -5,24 +5,61 @@ public class VuePlateau extends JPanel{
     private VueCase[][] cases;
     private int vuePoints;
     
+    private JLabel labelPV;
+    private JLabel labelArme;
+    private JLabel labelScore;
+    
     public VuePlateau(){
-        this.setLayout(new GridLayout(3,3));
-        this.vuePoints=0;
+        super();
+        this.setLayout(new BorderLayout());
+        
+        // Initialisation JLabel du panel d'information
+        labelPV=new JLabel("PV : ?");
+        labelArme=new JLabel("Arme : ?");
+        labelScore=new JLabel ("Score : 0");
+        
+        JPanel infoPanel=new JPanel();
+        infoPanel.setPreferredSize(new Dimension(150,160)); //dimension du panel d'information
+        infoPanel.setBorder(BorderFactory.createTitledBorder("Infos Héros")); 
+        
+        infoPanel.add(labelPV);
+        infoPanel.add(labelArme);
+        infoPanel.add(labelScore);
+        
+        // initialisation de la grille du donjon
+        JPanel gridPanel=new JPanel(new GridLayout(3,3));
         this.cases=new VueCase[3][3];
-        // rempli le tableau de VueCase
         for (int i=0;i<3;i++){
             for (int j=0;j<3;j++){
                 cases[i][j]=new VueCase();
-                this.add(cases[i][j]);
+                gridPanel.add(cases[i][j]);
             }
         }
+        
+        
+        this.add(gridPanel,BorderLayout.CENTER);
+        this.add(infoPanel,BorderLayout.EAST);
+    }
+    
+    public void update(Case c,int x,int y){
+        cases[x][y].update(c);
+
+        //Mise à jour du panel d'information lorsque le Heros est mit à jour 
+        if (c.getLabel().equals("Heros")){
+            Heros h=(Heros) c;
+            labelPV.setText("PV : "+h.getValeur());
+            
+            if (h.getArme()!=null){
+                labelArme.setText("Arme : "+h.getArme().getValeur()+" dégâts");
+            }else{
+                labelArme.setText("Arme : Aucune");
+            }
+            labelScore.setText("Score : "+vuePoints);
+        }
+        repaint();
     }
     
     public void upPoint(int c){
         this.vuePoints+=c;
-    }
-    
-    public void update(Case nc,int x,int y){
-        cases[x][y].update(nc);
     }
 }
