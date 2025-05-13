@@ -33,7 +33,7 @@ public class Controleur implements KeyListener{
 
             // je creer une nouvelle case aléatoire à l'ancienne position
             plateau[this.yHeros][this.xHeros] = Case.newRandomCase();
-            vue.update(plateau[this.yHeros][this.xHeros], this.xHeros, this.yHeros);
+            vue.update(plateau[this.yHeros][this.xHeros], this.yHeros, this.xHeros); //Mathis : correction pour éviter les doublons de héros sur le plateau.
 
             // je MAJ les coordonne du héros
             this.xHeros = xNew;
