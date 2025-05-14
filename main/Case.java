@@ -1,3 +1,4 @@
+import java.util.*;
 
 public abstract class Case {
     protected int valeur;
@@ -11,19 +12,20 @@ public abstract class Case {
         return valeur;
     }
     public static Case newRandomCase(){ // Algassimou a rajouter static ici
-        double random = Math.random();
-        double bonusRandom = Math.random();
-        if (random<0.5){
-            return new Monstre();
-        } else {
-            if (bonusRandom<0.4){
-                return new Or();
-            } else if (bonusRandom<0.3){
-                return new Arme();
-            } else {
-                return new Potion();
-            }
-    }
+        int r = new Random().nextInt(100);
+        if (r<20){
+            return new Or();
+        }  // 0 à 19 ==> or (20%)
+        if (r<35){
+            return new Potion();
+        } // 20 à 34 ==> Potion (15%)
+        if (r<60){
+            return new Arme();
+        } // 35 à 59 ==> arme (25%)
+        return new Monstre();
+        // le reste = monstre (40%)
+
+    
 }
 
 }

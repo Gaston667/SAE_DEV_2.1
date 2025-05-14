@@ -39,8 +39,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
             Monstre m = (Monstre) c;
             int degats = c.getValeur();
             this.pv -= degats;
-        
-        
+            
             if (m.getValeur()==0) {
                 return true; // On peut avancer
             } else {
@@ -57,7 +56,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
         
             } else if (c instanceof Arme) {
                 this.arme = (Arme) c;
-                System.out.println("Nouvelle arme acquise : +" + arme.getValeur() + " ATQ");
+                System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
                 return true;
         
             } else if (c instanceof Or) {
