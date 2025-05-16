@@ -51,9 +51,7 @@ public class Controleur implements KeyListener{
 
            // System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")"); // debug
         }
-
         vue.update(this.hero, this.yHeros, this.xHeros);
-        //vue.repaint();
     }
 
     @Override
