@@ -14,6 +14,11 @@ public class Arme extends CaseBonus{
         return pv;
     }
 
+    //ajout Mathis modification de la valeur pv de l'arme lorsqu'elle donne un coup à un monstre et qu'elle n'est pas détruite
+    public void setPV(int valeur){
+        this.pv -= valeur;
+    }
+
     @Override
     public String getLabel(){
         return "Arme";

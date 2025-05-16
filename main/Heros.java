@@ -37,9 +37,24 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
     public boolean rencontrer(Case c) {
         if (c instanceof Monstre) {
             Monstre m = (Monstre) c;
-            int degats = c.getValeur();
-            this.pv -= degats;
-            
+            Arme a = this.getArme();
+            if (a!=null){
+                int degatArme = a.getValeur();
+                degatArme = degatArme - m.getValeur();
+                if (degatArme<0){
+                    m.setPV(degatArme*-1); //défini les pv du monstre sur ce qu'il lui reste après l'attaque 
+                    this.arme=null;
+                }else{
+                    a.setPV(degatArme);  //modifi les pv de l'arme si le monstre est tué mais que l'arme n'est pas détruite
+                    m.setPV(0);
+                }
+
+            }else{
+                int degats = m.getValeur();
+                this.pv -= degats;
+                m.setPV(0);
+            }
+
             if (m.getValeur()==0) {
                 return true; // On peut avancer
             } else {

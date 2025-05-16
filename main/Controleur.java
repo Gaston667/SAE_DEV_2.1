@@ -24,8 +24,11 @@ public class Controleur implements KeyListener{
         }
 
         Case destination = this.plateau[yNew][xNew];
+
+        Boolean test = this.hero.rencontrer(destination);
+        System.out.println(test);
         
-        if (this.hero.rencontrer(destination)) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
+        if (test) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
             if (destination instanceof Or) {
                 this.points += destination.getValeur();
                 vue.upPoint(points); // MAJ de point version graphique
