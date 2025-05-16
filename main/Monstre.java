@@ -7,8 +7,6 @@ public class Monstre extends Case {
 
     }
 
-
-    
     @Override
     public String getLabel(){
         return "Monstre";
@@ -18,4 +16,17 @@ public class Monstre extends Case {
     public String getLabelPv() {
         return pv + " PV";
     }
+
+    @Override  // Algassimou a rajouter ça pour que le hero prenne des degats 
+    public int getValeur() {
+        return this.pv;
+    }
+
+    public void subiDegats(int valeur) {
+        this.pv -= valeur;
+        //if (this.pv < 0){
+        //    this.pv = 0;
+        //}
+    }
+
 }

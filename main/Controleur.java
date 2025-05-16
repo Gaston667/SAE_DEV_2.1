@@ -26,6 +26,12 @@ public class Controleur implements KeyListener{
         Case destination = this.plateau[yNew][xNew];
         
         if (this.hero.rencontrer(destination)) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
+
+            if (this.hero.getValeur() <= 0) {
+                System.out.println("Game over.");
+                System.exit(0); // ferme le jeu
+            }
+
             if (destination instanceof Or) {
                 this.points += destination.getValeur();
                 vue.upPoint(points); // MAJ de point version graphique
@@ -41,11 +47,13 @@ public class Controleur implements KeyListener{
             
             // je déplace le héros vers la nouvelle case
             plateau[this.yHeros][this.xHeros]= this.hero;
-            vue.update(this.hero, this.yHeros, this.xHeros);
+            
 
-            System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")"); // debug
-
+           // System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")"); // debug
         }
+
+        vue.update(this.hero, this.yHeros, this.xHeros);
+        //vue.repaint();
     }
 
     @Override
@@ -74,7 +82,7 @@ public class Controleur implements KeyListener{
                 break;
             default:
                 
-               return; // Je ne fais rien si la touche n’est pas une flèche. lier une optimisation
+               return; // Je ne fais rien si la touche n’est pas une flèche.
         }
 //        Son.jouerSon("../assets/son/Calculette_ancienne_touche.wav");
         rencontre(X, Y);       

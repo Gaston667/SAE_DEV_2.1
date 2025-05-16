@@ -47,7 +47,7 @@ public class DonjonInfini {
         fenetre.add(vue); // ajoute la vue a la fenetre (donc le plateau normalment)
         //fenetre.setContentPane(vue); // Remplace tout le contenu de la fenêtre par vue on verra after. alternative a add(vue) et bien plus propre mais on a aussi le score a afficher
 
-        fenetre.addKeyListener(controleur); // c'est ici qu'on lie le contrôleur
+        fenetre.addKeyListener(controleur); // c'est ici qu'on lie le contrôleur a la fenetre 
 
         // j'affiche la fenetre 
         fenetre.setVisible(true);

@@ -16,7 +16,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
         return pv + " PV"; 
     }
 
-    
+    @Override    
     public int getValeur() {
         return pv;
     }
@@ -37,16 +37,42 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
     public boolean rencontrer(Case c) {
         if (c instanceof Monstre) {
             Monstre m = (Monstre) c;
-            int degats = c.getValeur();
-            this.pv -= degats;
-            
-            if (m.getValeur()==0) {
-                return true; // On peut avancer
+
+            // On verifie si il n'a pas une arme
+            if(this.arme == null){
+                // Donc il  subit les dégâts
+                int degats = m.getValeur();
+                this.pv -= degats;
+                System.out.println("haha pas d'arme ! Le héros prend " + m.getValeur() + " dégâts.\n");
+
+                // Vue que on le verifie aussi dans le cotroleur je sais pas trop ça fais du code en plus
+                if (this.estMort()) {
+                    System.out.println("Le héros est mort !");
+                    return true; 
+                }
+                return true; // Le héros se déplace si il n'est pas mort
+
             } else {
-                System.out.println("Le monstre est encore en vie.");
-                return false; // On ne peut pas avancer
+                // Le héros a une arme donc il attaque et larme perd aussi de la valeur
+                int vieMonstreAvant = m.getValeur();
+                m.subiDegats(this.arme.getValeur());
+                this.arme.perdPuissancePV(vieMonstreAvant); 
+
+                if (this.arme.getValeur() <= 0) {
+                    System.out.println("L'arme est cassée !\n");
+                    this.arme = null;
+                }
+
+                if (m.getValeur() <= 0 ) {
+                    System.out.println("Monstre vaincu !");
+                    return true; // Le héros peut avancer
+                }else {
+                    System.out.println("Le monstre est encore en vie !\n");
+                    return false; // Le héros reste sur place
+                }
             }
-        
+
+           
             } else if (c instanceof Potion) {
                 this.pv += c.getValeur();
                 if (this.pv > 400) this.pv = 400;
