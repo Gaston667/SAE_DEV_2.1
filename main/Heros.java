@@ -52,7 +52,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
                 }
                 return true; // Le héros se déplace si il n'est pas mort
 
-            } else {
+            }else {
                 // Le héros a une arme donc il attaque et larme perd aussi de la valeur
                 int vieMonstreAvant = m.getValeur();
                 m.subiDegats(this.arme.getValeur());
@@ -73,26 +73,26 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
             }
 
            
-            } else if (c instanceof Potion) {
-                this.pv += c.getValeur();
-                if (this.pv > 400) this.pv = 400;
+        } else if (c instanceof Potion) {
+            this.pv += c.getValeur();
+            if (this.pv > 400) this.pv = 400;
         
-                System.out.println("PV du héros : " + this.pv);
-                return true;
+            System.out.println("PV du héros : " + this.pv);
+            return true;
         
-            } else if (c instanceof Arme) {
-                this.arme = (Arme) c;
-                System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
-                return true;
+        } else if (c instanceof Arme) {
+            this.arme = (Arme) c;
+            System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
+            return true;
         
-            } else if (c instanceof Or) {
-                System.out.println(" Pièces trouvées.");
-                return true;
-            }
-        
+        } else if (c instanceof Or) {
+            System.out.println(" Pièces trouvées.");
             return true;
         }
         
+        return true;
+        
+    }    
 
         /* s'il rencontre un monstre alors le boolean s'active à vrai 
          */
@@ -113,9 +113,8 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
          *          
          * 
          */
-    }
     
 
-
+}
 
 /* possède une à 0 arme */

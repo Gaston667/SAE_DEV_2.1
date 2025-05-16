@@ -24,9 +24,7 @@ public class Monstre extends Case {
 
     public void subiDegats(int valeur) {
         this.pv -= valeur;
-        //if (this.pv < 0){
-        //    this.pv = 0;
-        //}
+        // on pourais rajouter un if pour faire mourir le heros corectement 
     }
 
 }

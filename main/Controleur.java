@@ -31,7 +31,6 @@ public class Controleur implements KeyListener{
                 System.out.println("Game over.");
                 System.exit(0); // ferme le jeu
             }
-
             if (destination instanceof Or) {
                 this.points += destination.getValeur();
                 vue.upPoint(points); // MAJ de point version graphique
