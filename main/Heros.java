@@ -1,11 +1,9 @@
 public class Heros extends Case { // Algassimou a rajouter l'heritage 
     private int pv;
     private Arme arme;
-    private Or or;
     public Heros (){
         this.pv = 100; /* Par defaut il a 100pv et peut en accumuler 400 au total */
         this.arme = null; /* Par defaut il n'a pas d'arme */
-        this.or = null;
     }
 
     @Override // ALgassimou a rajouter cette methode pour pouvoir compiler sont code
@@ -45,6 +43,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
                 // Donc il  subit les dégâts
                 int degats = m.getValeur();
                 this.pv -= degats;
+                m.subiDegats(this.pv);
                 System.out.println("haha pas d'arme ! Le héros prend " + m.getValeur() + " dégâts.\n");
 
                 // Vue que on le verifie aussi dans le cotroleur je sais pas trop ça fais du code en plus
@@ -52,7 +51,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
                     System.out.println("Le héros est mort !");
                     return true; 
                 }
-                return true; // Le héros se déplace si il n'est pas mort
+                return false; // Le héros se déplace pas si il n'est pas mort
 
             }else {
                 // Le héros a une arme donc il attaque et larme perd aussi de la valeur
@@ -67,10 +66,6 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
 
                 if (m.getValeur() <= 0 ) {
                     System.out.println("Monstre vaincu !");
-                    //creation d'un sac dor a la place
-                    Or lor = new Or();
-                    lor.setOr(m.dropOr());
-                    this.or = lor;
                     return false; // Le héros peut pas avancer car lor est là 
                 }else {
                     System.out.println("Le monstre est encore en vie !\n");
@@ -118,8 +113,4 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
          *          
          * 
          */
-    
-    public Or getRecompense(){
-        return this.or;
-    }
 }

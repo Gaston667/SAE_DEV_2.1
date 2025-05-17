@@ -62,12 +62,24 @@ public class Controleur implements KeyListener{
             c'est cette actualisation qui met à jour le tableau d'info sur le côté*/
                 vue.update(plateau[yNew][xNew],yNew,xNew);
                 vue.update(plateau[this.yHeros][this.xHeros],this.yHeros,this.xHeros);
-            } else if (destination instanceof Monstre && destination.getValeur() <= 0){ // Si le Monstre dead on verifie qu'il est mort et que c un monstre(c  sûr c un monstre)
+            } else if (destination instanceof Monstre && destination.getValeur() <= 0){
+                Or newCaseOr = new Or();
+                Monstre caseDuMonstre = (Monstre) plateau[yNew][xNew];
+
+                newCaseOr.setOr(caseDuMonstre.dropOr());
+                plateau[yNew][xNew] = newCaseOr;
+                vue.update(plateau[yNew][xNew], yNew, xNew); 
+
+                // je déplace le héros vers la nouvelle case
+                plateau[this.yHeros][this.xHeros]= this.hero;
+                vue.update(this.hero, this.yHeros, this.xHeros);
+            }
+            /*else if (destination instanceof Monstre && destination.getValeur() <= 0){ // Si le Monstre dead on verifie qu'il est mort et que c un monstre(c  sûr c un monstre)
                 // MAJ de la nouvelle case or et des points 
                 plateau[yNew][xNew] = this.hero.getRecompense();
                 vue.update(plateau[yNew][xNew],yNew,xNew);
                 vue.update(plateau[this.yHeros][this.xHeros],this.yHeros,this.xHeros);
-            }
+            }*/
         }
         
     }
