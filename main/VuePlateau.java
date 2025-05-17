@@ -60,6 +60,6 @@ public class VuePlateau extends JPanel{
     }
     
     public void upPoint(int c){
-        this.vuePoints+=c;
+        this.vuePoints=c;
     }
 }

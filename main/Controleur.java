@@ -37,9 +37,12 @@ public class Controleur implements KeyListener{
             
             if (destination instanceof Or) {
                 this.points += destination.getValeur();
-                vue.upPoint(points); // MAJ de point version graphique
+            }else if (destination instanceof Potion) {
+                this.points += destination.getValeur();
+            }else if (destination instanceof Arme) {
+                this.points += destination.getValeur();
             }
-
+            vue.upPoint(points); // MAJ de point version graphique
             
 
             // je creer une nouvelle case aléatoire à l'ancienne position
