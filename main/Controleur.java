@@ -25,16 +25,23 @@ public class Controleur implements KeyListener{
 
         Case destination = this.plateau[yNew][xNew];
         
-        if (this.hero.rencontrer(destination)) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
+        Boolean sedeplacer = this.hero.rencontrer(destination); // déplacement + stockage dans une variable de l'execution de rencontrer pour éviter d'avoir à vérifer que le héros est mort dans le if et dans le else
 
-            if (this.hero.getValeur() <= 0) {
+        if (this.hero.getValeur() <= 0) {
                 System.out.println("Game over.");
+                System.out.println("Score : " + points);
                 System.exit(0); // ferme le jeu
-            }
+        }
+
+        if (sedeplacer) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
+
+            
             if (destination instanceof Or) {
                 this.points += destination.getValeur();
                 vue.upPoint(points); // MAJ de point version graphique
             }
+
+            
 
             // je creer une nouvelle case aléatoire à l'ancienne position
             plateau[this.yHeros][this.xHeros] = Case.newRandomCase();
@@ -46,11 +53,19 @@ public class Controleur implements KeyListener{
             
             // je déplace le héros vers la nouvelle case
             plateau[this.yHeros][this.xHeros]= this.hero;
-            
+            vue.update(this.hero, this.yHeros, this.xHeros);    
 
            // System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")"); // debug
+        }else{
+
+            //if (destination instanceof Monstre&&destination.getValeur()>=0){
+            //puisque le héros n'a pas pu se déplacer, la case du monstre est mise à jour et la case du héro aussi puisque c'est cette actualisation qui met à jour le tableau d'info sur le côté
+                vue.update(plateau[yNew][xNew],yNew,xNew);
+                vue.update(plateau[this.yHeros][this.xHeros],this.yHeros,this.xHeros);
+            //}
+
         }
-        vue.update(this.hero, this.yHeros, this.xHeros);
+        
     }
 
     @Override
