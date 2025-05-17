@@ -34,7 +34,6 @@ public class Controleur implements KeyListener{
         }
 
         if (sedeplacer) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
-
             
             if (destination instanceof Or) {
                 this.points += destination.getValeur();
@@ -58,12 +57,17 @@ public class Controleur implements KeyListener{
            // System.out.println("Le hero est à la case(l,c) : ("+this.yHeros+";"+this.xHeros+")"); // debug
         }else{
 
-            //if (destination instanceof Monstre&&destination.getValeur()>=0){
-            //puisque le héros n'a pas pu se déplacer, la case du monstre est mise à jour et la case du héro aussi puisque c'est cette actualisation qui met à jour le tableau d'info sur le côté
+            if (destination instanceof Monstre && destination.getValeur() > 0){
+            /*puisque le héros n'a pas pu se déplacer, la case du monstre est mise à jour et la case du héro aussi puisque 
+            c'est cette actualisation qui met à jour le tableau d'info sur le côté*/
                 vue.update(plateau[yNew][xNew],yNew,xNew);
                 vue.update(plateau[this.yHeros][this.xHeros],this.yHeros,this.xHeros);
-            //}
-
+            } else if (destination instanceof Monstre && destination.getValeur() <= 0){ // Si le Monstre dead on verifie qu'il est mort et que c un monstre(c  sûr c un monstre)
+                // MAJ de la nouvelle case or et des points 
+                plateau[yNew][xNew] = this.hero.getRecompense();
+                vue.update(plateau[yNew][xNew],yNew,xNew);
+                vue.update(plateau[this.yHeros][this.xHeros],this.yHeros,this.xHeros);
+            }
         }
         
     }

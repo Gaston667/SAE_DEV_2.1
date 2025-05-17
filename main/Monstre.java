@@ -4,7 +4,7 @@ public class Monstre extends Case {
     private int pv;
     public Monstre(){
         this.pv = new Random().nextInt(25)+10;
-
+        this.valeur = pv;
     }
 
     @Override
@@ -20,6 +20,10 @@ public class Monstre extends Case {
     @Override  // Algassimou a rajouter ça pour que le hero prenne des degats 
     public int getValeur() {
         return this.pv;
+    }
+
+    public int dropOr(){
+        return this.valeur;
     }
 
     public void subiDegats(int valeur) {

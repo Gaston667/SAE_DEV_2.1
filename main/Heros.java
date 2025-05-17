@@ -1,9 +1,11 @@
 public class Heros extends Case { // Algassimou a rajouter l'heritage 
     private int pv;
     private Arme arme;
+    private Or or;
     public Heros (){
         this.pv = 100; /* Par defaut il a 100pv et peut en accumuler 400 au total */
         this.arme = null; /* Par defaut il n'a pas d'arme */
+        this.or = null;
     }
 
     @Override // ALgassimou a rajouter cette methode pour pouvoir compiler sont code
@@ -65,7 +67,11 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
 
                 if (m.getValeur() <= 0 ) {
                     System.out.println("Monstre vaincu !");
-                    return true; // Le héros peut avancer
+                    //creation d'un sac dor a la place
+                    Or lor = new Or();
+                    lor.setOr(m.dropOr());
+                    this.or = lor;
+                    return false; // Le héros peut pas avancer car lor est là 
                 }else {
                     System.out.println("Le monstre est encore en vie !\n");
                     return false; // Le héros reste sur place
@@ -88,11 +94,10 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
         } else if (c instanceof Or) {
             System.out.println(" Pièces trouvées.");
             return true;
-        }
-        
+        }  
         return true;
-        
     }    
+
 
         /* s'il rencontre un monstre alors le boolean s'active à vrai 
          */
@@ -114,7 +119,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
          * 
          */
     
-
+    public Or getRecompense(){
+        return this.or;
+    }
 }
-
-/* possède une à 0 arme */
