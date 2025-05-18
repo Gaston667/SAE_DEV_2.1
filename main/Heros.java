@@ -77,13 +77,20 @@ public class Heros extends Case {
         } else if (c instanceof Potion) {
             this.pv += c.getValeur();
             if (this.pv > 400) this.pv = 400;
-        
             //System.out.println("PV du héros : " + this.pv);
             return true;
         
         } else if (c instanceof Arme) {
-            this.arme = (Arme) c;
-            //System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
+            Arme newArme = (Arme) c;
+            if(this.arme == null){
+                this.arme = newArme;
+                System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
+            }else if (newArme.getValeur() > this.arme.getValeur()){
+                this.arme = newArme;
+                System.out.println("Arme change car plus puissante");
+            }else{
+                System.out.println("Arme ignorer car faible");
+            }
             return true;
         
         } else if (c instanceof Or) {
