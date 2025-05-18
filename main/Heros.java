@@ -25,7 +25,7 @@ public class Heros extends Case {
         return arme;
     }
 
-    public boolean estMort() {
+    public boolean estMort() { // fonction pour code plus clair 
         if (pv <= 0){
             return true; 
         } else {

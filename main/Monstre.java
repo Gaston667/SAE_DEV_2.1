@@ -22,7 +22,7 @@ public class Monstre extends Case {
         return this.pv;
     }
 
-    public int dropOr(){ 
+    public int dropOr(){ // prend la vie du monstre pour la lacher en Or après sa mort
         return this.valeur;
     }
 
