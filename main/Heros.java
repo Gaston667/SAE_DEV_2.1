@@ -44,11 +44,11 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
                 int degats = m.getValeur();
                 this.pv -= degats;
                 m.subiDegats(this.pv);
-                System.out.println("haha pas d'arme ! Le héros prend " + m.getValeur() + " dégâts.\n");
+                //System.out.println("haha pas d'arme ! Le héros prend " + m.getValeur() + " dégâts.\n");
 
                 // Vue que on le verifie aussi dans le cotroleur je sais pas trop ça fais du code en plus
                 if (this.estMort()) {
-                    System.out.println("Le héros est mort !");
+                    //System.out.println("Le héros est mort !");
                     return true; 
                 }
                 return false; // Le héros se déplace pas si il n'est pas mort
@@ -60,15 +60,15 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
                 this.arme.perdPuissancePV(vieMonstreAvant); 
 
                 if (this.arme.getValeur() <= 0) {
-                    System.out.println("L'arme est cassée !\n");
+                    //System.out.println("L'arme est cassée !\n");
                     this.arme = null;
                 }
 
                 if (m.getValeur() <= 0 ) {
-                    System.out.println("Monstre vaincu !");
+                    //System.out.println("Monstre vaincu !");
                     return false; // Le héros peut pas avancer car lor est là 
                 }else {
-                    System.out.println("Le monstre est encore en vie !\n");
+                    //System.out.println("Le monstre est encore en vie !\n");
                     return false; // Le héros reste sur place
                 }
             }
@@ -78,16 +78,16 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
             this.pv += c.getValeur();
             if (this.pv > 400) this.pv = 400;
         
-            System.out.println("PV du héros : " + this.pv);
+            //System.out.println("PV du héros : " + this.pv);
             return true;
         
         } else if (c instanceof Arme) {
             this.arme = (Arme) c;
-            System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
+            //System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
             return true;
         
         } else if (c instanceof Or) {
-            System.out.println(" Pièces trouvées.");
+            //System.out.println(" Pièces trouvées.");
             return true;
         }  
         return true;

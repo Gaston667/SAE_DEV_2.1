@@ -115,7 +115,6 @@ public class Controleur implements KeyListener{
                 
                return; // Je ne fais rien si la touche n’est pas une flèche.
         }
-//        Son.jouerSon("../assets/son/Calculette_ancienne_touche.wav");
         rencontre(X, Y);       
     }
 
