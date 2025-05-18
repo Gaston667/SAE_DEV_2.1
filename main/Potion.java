@@ -2,7 +2,7 @@ import java.util.Random;
 
 public class Potion extends CaseBonus{
      public Potion(){
-        this.valeur = new Random().nextInt(30)+20;
+        this.valeur = new Random().nextInt(31)+20;
     }
 
     @Override

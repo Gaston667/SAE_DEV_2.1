@@ -47,7 +47,7 @@ public class Controleur implements KeyListener{
 
             // je creer une nouvelle case aléatoire à l'ancienne position
             plateau[this.yHeros][this.xHeros] = Case.newRandomCase();
-            vue.update(plateau[this.yHeros][this.xHeros], this.yHeros, this.xHeros); //Mathis : correction pour éviter les doublons de héros sur le plateau.
+            vue.update(plateau[this.yHeros][this.xHeros], this.yHeros, this.xHeros); 
 
             // je MAJ les coordonne du héros
             this.xHeros = xNew;
@@ -98,7 +98,7 @@ public class Controleur implements KeyListener{
         int key = e.getKeyCode();
         int X = this.xHeros;
         int Y = this.yHeros;
-        switch (key) { // Trop envie de le transformer en rule switch (java 14+) car vscode me fais chierrrrrr !
+        switch (key) { 
             case KeyEvent.VK_LEFT: 
                 X = this.xHeros -1; 
                 break;
