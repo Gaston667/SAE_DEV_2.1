@@ -84,12 +84,12 @@ public class Heros extends Case {
             Arme newArme = (Arme) c;
             if(this.arme == null){
                 this.arme = newArme;
-                System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
+//                System.out.println("Nouvelle arme acquise : +" + arme.getValeur());
             }else if (newArme.getValeur() > this.arme.getValeur()){
                 this.arme = newArme;
-                System.out.println("Arme change car plus puissante");
+//                System.out.println("Arme change car plus puissante");
             }else{
-                System.out.println("Arme ignorer car faible");
+//                System.out.println("Arme ignorer car faible");
             }
             return true;
         
