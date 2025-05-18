@@ -3,7 +3,7 @@ import java.util.Random;
 public class Monstre extends Case {
     private int pv;
     public Monstre(){
-        this.pv = new Random().nextInt(25)+10;
+        this.pv = new Random().nextInt(26)+10;
         this.valeur = pv;
     }
 
@@ -17,12 +17,12 @@ public class Monstre extends Case {
         return pv + " PV";
     }
 
-    @Override  // Algassimou a rajouter ça pour que le hero prenne des degats 
+    @Override  
     public int getValeur() {
         return this.pv;
     }
 
-    public int dropOr(){
+    public int dropOr(){ // prend la vie du monstre pour la lacher en Or après sa mort
         return this.valeur;
     }
 

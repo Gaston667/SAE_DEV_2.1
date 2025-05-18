@@ -4,7 +4,7 @@ public class Or extends CaseBonus{
         this.valeur = 25;
     }
 
-    public void setOr(int vieM){
+    public void setOr(int vieM){ // defini l'or qui doit etre laché (equivalent à la vie du monstre)
         this.valeur = vieM;
     }
 

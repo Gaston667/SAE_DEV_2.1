@@ -19,7 +19,7 @@ public class VueCase extends JPanel{
         this.add(labelValeur);
     }
     
-    public void update(Case c){
+    public void setCase(Case c){
         
         String s= c.getLabel();
         

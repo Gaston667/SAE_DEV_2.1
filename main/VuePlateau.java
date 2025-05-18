@@ -42,7 +42,7 @@ public class VuePlateau extends JPanel{
     }
     
     public void update(Case c,int x,int y){
-        cases[x][y].update(c);
+        cases[x][y].setCase(c);
 
         //Mise à jour du panel d'information lorsque le Heros est mit à jour 
         if (c.getLabel().equals("Heros")){

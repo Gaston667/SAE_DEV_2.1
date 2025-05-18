@@ -1,4 +1,4 @@
-public class Heros extends Case { // Algassimou a rajouter l'heritage 
+public class Heros extends Case { 
     private int pv;
     private Arme arme;
     public Heros (){
@@ -6,9 +6,9 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
         this.arme = null; /* Par defaut il n'a pas d'arme */
     }
 
-    @Override // ALgassimou a rajouter cette methode pour pouvoir compiler sont code
+    @Override 
     public String getLabel() {
-        return "Heros"; // Représentation du héros
+        return "Heros"; 
     }
 
     @Override
@@ -25,7 +25,7 @@ public class Heros extends Case { // Algassimou a rajouter l'heritage
         return arme;
     }
 
-    public boolean estMort() {
+    public boolean estMort() { // fonction pour code plus clair 
         if (pv <= 0){
             return true; 
         } else {

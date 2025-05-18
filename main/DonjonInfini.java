@@ -26,7 +26,7 @@ public class DonjonInfini {
         VuePlateau vue =new VuePlateau(); // Peut etre il prend un plateau je sais pas voir avec mathis : bah ca initialise le plateau non? -chloé 
 
 
-        // ajout de chloé : sinon ca affiche pas dans touyes les cases, onliger de mettre à jour chaque case  
+        //sinon ca affiche pas dans touyes les cases, obliger de mettre à jour chaque case  
 
         for (int ligne = 0; ligne < taillePlateau; ligne++) {
             for (int col = 0; col < taillePlateau; col++) {
