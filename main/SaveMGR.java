@@ -4,10 +4,10 @@ import java.io.*;
 public class SaveMGR {
 
     // Nom du fichier de sauvegarde
-    private static final String FICHIER = "./saveJeu.txt";
+    private static final String FICHIER = "./saveJeu.dat";
 
     // Méthode pour sauvegarder l'état du jeu
-    public static void sauvegarder(Heros heros, Case[][] plateau, int score) {
+    public static void sauvegarderJeu(Heros heros, Case[][] plateau, int score) {
         try {
             // Création d'un flux de sortie vers le fichier
             FileOutputStream fos = new FileOutputStream(SaveMGR.FICHIER);
@@ -28,5 +28,36 @@ public class SaveMGR {
         } catch (IOException e) {
             System.out.println("Impossible d'ouvrir le fichier." + e);
         }
+    }
+
+    // Méthode pour charger l'état du jeu
+    public static Object[] chargerJeu(){
+        Object[] data =new Object[3];
+        try {
+            // Creation d'un flux d'entrée depuis le fichier
+            FileInputStream fis = new FileInputStream(SaveMGR.FICHIER);
+            ObjectInputStream ois = new ObjectInputStream(fis); //Permet de lire des objets
+            try {
+                // Lecture des objets depuis le fichier
+                data[0] = ois.readObject();
+                data[1] = ois.readObject();
+                data[2] = ois.readInt();
+                try {
+                    ois.close();
+                } catch (IOException e) {
+                    System.out.println("Erreur lors de la fermeture." + e);
+                }
+            } catch (IOException e) {
+                System.out.println("Erreur lors de la lecture." + e);
+            } catch (ClassNotFoundException e) {
+                System.out.println("Classe non trouvée." + e);
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Impossible d'ouvrir le fichier." + e);
+        } catch (IOException e) {
+            System.out.println("Erreur d'entrée/sortie." + e);
+        }
+        return data;
     }
 }

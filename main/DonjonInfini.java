@@ -1,7 +1,10 @@
 import javax.swing.*;
+import java.awt.event.*;
 
-
-public class DonjonInfini {
+public class DonjonInfini{
+    public static final int TAILLE_PLATEAU = 3; // Taille du plateau de jeu
+    public static final int TAILLE_FENETRE = 800; // Taille de la fenêtre de jeu
+    public static final String NOM_FENETRE = "Donjon Infini"; // Nom de la fenêtre de jeu
     public static void main(String[] args) {
         int choix = MenuDemarrage.afficherMenu();
         if (choix == 0){
@@ -36,13 +39,35 @@ public class DonjonInfini {
                 vue.update(plateau[ligne][col], ligne, col);
             }
         }
+
         Controleur controleur =new Controleur(hero, plateau, vue);
+
         // Apres je configure la fenêtre
         JFrame fenetre =new JFrame("Donjon Infini");
         fenetre.setSize(tailleFen, tailleFen);
         fenetre.setResizable(false);
-        fenetre.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        fenetre.setLocationRelativeTo(null); // Centrer la fenêtre sur l’écran
+        fenetre.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // permet de bien exécuter la méthode windowClosing
+
+        // creation de l'écouteur de fenêtre pour la fermeture avec une class anonyme
+        // qui va sauvegarder l'état du jeu avant la fermeture de la fenêtre
+        // On utilise un WindowAdapter pour ne pas avoir a redéfinir toutes les méthodes de WindowListener
+        // car on ne veut que la méthode windowClosed
+        WindowAdapter ecouteurFenetre = new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e){
+                System.out.println("fermeture de la fenetre");
+                fenetre.dispose();
+                System.out.println("Sauvegarde de l'état du jeu...");
+                SaveMGR.sauvegarderJeu(hero, plateau, controleur.points); // Sauvegarde de l'état du jeu avant la fermeture de la fenêtre
+                System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
+                System.exit(0); // je quitte le programme
+            }
+        };
+
+        fenetre.addWindowListener(ecouteurFenetre); // Ajout de l'écouteur a la fenêtre
+
+
+        fenetre.setLocationRelativeTo(null); 
         fenetre.add(vue); // ajoute la vue a la fenetre (donc le plateau normalment)
         //fenetre.setContentPane(vue); // Remplace tout le contenu de la fenêtre par vue on verra after. alternative a add(vue) et bien plus propre mais on a aussi le score a afficher
         fenetre.addKeyListener(controleur); // c'est ici qu'on lie le contrôleur a la fenetre 
@@ -51,10 +76,63 @@ public class DonjonInfini {
 
     public static void LancerLaSauvegarde() {
         // lecture du fichier de sauvegarde
-        // reconstitution du héros, du plateau
-        // création de la vue, du contrôleur, de la fenêtre
+        Object[] data = SaveMGR.chargerJeu();
+        // si le fichier de sauvegarde est vide, on lance une nouvelle partie
+        if (data[0] == null || data[1] == null || data[2] == null) {
+            System.out.println("Aucune sauvegarde trouvée, lancement d'une nouvelle partie.");
+            nouvellePartie();
+            return;
+        }
+        // sinon, on récupère les données de la sauvegarde
+        // reconstitution du héros, du plateau et du contrôleur
+        Heros hero = (Heros) data[0];
+        Case[][] plateau = (Case[][]) data[1];
+        int score = (int) data[2];
+        System.out.println("Sauvegarde trouvée, chargement de la partie...");
+        System.out.println("Score: " + score);
+
+        // on crée et on met à jour la vue
+        VuePlateau vue = new VuePlateau();
+        for (int i = 0; i < TAILLE_PLATEAU; i++) {
+            for(int j=0; j < TAILLE_PLATEAU; j++) {
+                vue.update(plateau[i][j], i, j);
+            }
+        }
+
+        // on crée le contrôleur
+        Controleur controleur = new Controleur(hero, plateau, vue);
+        controleur.points = score; // on met à jour les points du contrôleur avec ceux de la sauvegarde
+        vue.upPoint(score); // MAJ de point version graphique
+
+        // Apres je configure la fenêtre
+        JFrame fenetre =new JFrame(NOM_FENETRE);
+        fenetre.setSize(TAILLE_FENETRE, TAILLE_FENETRE);
+        fenetre.setResizable(false);
+        fenetre.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // permet de bien exécuter la méthode windowClosing
+
+        // creation de l'écouteur de fenêtre pour la fermeture avec une class anonyme
+        // qui va sauvegarder l'état du jeu avant la fermeture de la fenêtre
+        // On utilise un WindowAdapter pour ne pas avoir a redéfinir toutes les méthodes de WindowListener
+        // car on ne veut que la méthode windowClosed
+        WindowAdapter ecouteurFenetre = new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e){
+                System.out.println("fermeture de la fenetre");
+                fenetre.dispose();
+                System.out.println("Sauvegarde de l'état du jeu...");
+                SaveMGR.sauvegarderJeu(hero, plateau, controleur.points); // Sauvegarde de l'état du jeu avant la fermeture de la fenêtre
+                System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
+                System.exit(0); // je quitte le programme
+            }
+        };
+
+        fenetre.addWindowListener(ecouteurFenetre); // Ajout de l'écouteur a la fenêtre
+
+
+        fenetre.setLocationRelativeTo(null); 
+        fenetre.add(vue); // ajoute la vue a la fenetre (donc le plateau normalment)
+        //fenetre.setContentPane(vue); // Remplace tout le contenu de la fenêtre par vue on verra after. alternative a add(vue) et bien plus propre mais on a aussi le score a afficher
+        fenetre.addKeyListener(controleur); // c'est ici qu'on lie le contrôleur a la fenetre 
+        fenetre.setVisible(true);     
     }
-
-
-    
 }

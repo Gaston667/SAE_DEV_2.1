@@ -61,5 +61,6 @@ public class VuePlateau extends JPanel{
     
     public void upPoint(int c){
         this.vuePoints=c;
+        labelScore.setText("Score : "+vuePoints); // Pellel a rajouter pour mettre à jour le score dans la vue en debut de partie. cas où on charge une partie
     }
 }

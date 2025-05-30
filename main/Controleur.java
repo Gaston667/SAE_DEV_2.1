@@ -2,18 +2,32 @@ import java.awt.event.*;
 public class Controleur implements KeyListener{
     private int xHeros;
     private int yHeros;
-    private int points;
+    public int points;
     private final Heros hero;
     private final Case[][] plateau;
     private final VuePlateau vue;
 
-    public Controleur(Heros h, Case[][] pla, VuePlateau v){
+    public Controleur(Heros h, Case[][] pla, VuePlateau v) { // j'ai ajouté un paramètre points pour actualiser les points dans la vue au démarrage du jeu 
         this.hero = h;
         this.plateau = pla;
         this.vue = v;
-        this.xHeros = 1;
-        this.yHeros = 1;
+        // this.xHeros = 1;
+        // this.yHeros = 1;    
+        trouverPositionHeros();
         this.points = 0;
+    }
+
+    // Seconde parite de la sae 
+    private void trouverPositionHeros() { // pour eviter la duplication du heros dans le plateau
+        for (int i = 0; i < plateau.length; i++) {
+            for (int j = 0; j < plateau[i].length; j++) {
+                if (plateau[i][j] == hero) {
+                    this.yHeros = i;
+                    this.xHeros = j;
+                    return;
+                }
+            }
+        }
     }
 
     private  void rencontre(int xNew, int yNew){
@@ -76,12 +90,6 @@ public class Controleur implements KeyListener{
                 plateau[this.yHeros][this.xHeros]= this.hero;
                 vue.update(this.hero, this.yHeros, this.xHeros);
             }
-            /*else if (destination instanceof Monstre && destination.getValeur() <= 0){ // Si le Monstre dead on verifie qu'il est mort et que c un monstre(c  sûr c un monstre)
-                // MAJ de la nouvelle case or et des points 
-                plateau[yNew][xNew] = this.hero.getRecompense();
-                vue.update(plateau[yNew][xNew],yNew,xNew);
-                vue.update(plateau[this.yHeros][this.xHeros],this.yHeros,this.xHeros);
-            }*/
         }
         
     }
