@@ -31,8 +31,9 @@ public class MenuDemarrage extends JFrame implements ActionListener{
 
         // Panneau de boutons
         JPanel boutons = new JPanel();
-        boutons.setOpaque(false); // transparence pour fond visible
-        boutons.setLayout(new GridLayout(3, 1, 10, 10)); // vertical 3 lignes
+        boutons.setOpaque(false); // transparence
+        GridLayout btnLayout = new GridLayout(3, 1, 10, 10);
+        boutons.setLayout(btnLayout); // vertical 3 lignes
 
         btnContinuer = new JButton("Continuer");
         btnNouvelle = new JButton("Nouvelle partie");
@@ -70,7 +71,7 @@ public class MenuDemarrage extends JFrame implements ActionListener{
             dispose();
         } else if (source == btnNouvelle) {
             choix = 1;
-            System.out.println("l="+choix);
+            //System.out.println("l="+choix);
             dispose();
         } else if (source == btnQuitter) {
             System.exit(0);
@@ -84,7 +85,7 @@ public class MenuDemarrage extends JFrame implements ActionListener{
         // j'attend que la fenêtre soit fermée
         while (menu.isVisible()) {
             try {
-                Thread.sleep(100); // pause pour ne pas saturer le CPU rique de sur chauffe
+                Thread.sleep(100); // pause pour ne pas saturer le CPU risque de sur chauffe
             } catch (InterruptedException e) {
                 System.out.println("Erreur: "+e);
             }
