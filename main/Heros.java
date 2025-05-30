@@ -1,4 +1,5 @@
-public class Heros extends Case { 
+import java.io.Serializable;
+public class Heros extends Case implements Serializable { 
     private int pv;
     private Arme arme;
     public Heros (){

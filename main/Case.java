@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.util.*;
 
-public abstract class Case {
+public abstract class Case implements Serializable {
     protected int valeur;
 
     public abstract String getLabel();

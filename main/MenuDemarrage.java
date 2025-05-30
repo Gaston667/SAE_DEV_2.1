@@ -6,6 +6,7 @@ public class MenuDemarrage extends JFrame implements ActionListener{
     private int choix = -1; // 0 = sauvegarde, 1 = nouvelle
     private final JButton btnContinuer;
     private final JButton btnNouvelle;
+    private final JButton bntClassement;
     private final JButton btnQuitter;
 
 
@@ -32,22 +33,23 @@ public class MenuDemarrage extends JFrame implements ActionListener{
         // Panneau de boutons
         JPanel boutons = new JPanel();
         boutons.setOpaque(false); // transparence
-        GridLayout btnLayout = new GridLayout(3, 1, 10, 10);
+        GridLayout btnLayout = new GridLayout(2, 2, 20, 20);
         boutons.setLayout(btnLayout); // vertical 3 lignes
 
         btnContinuer = new JButton("Continuer");
         btnNouvelle = new JButton("Nouvelle partie");
+        bntClassement = new JButton("Top 5");
         btnQuitter = new JButton("Quitter");
 
-        JButton[] listeDeBouton =new JButton[]{btnContinuer, btnNouvelle, btnQuitter};
+        JButton[] listeDeBouton =new JButton[]{btnContinuer, btnNouvelle, bntClassement, btnQuitter};
 
         // Style transparent sur tous les boutons
         for (JButton btn : listeDeBouton) {
             btn.setContentAreaFilled(false);
             btn.setOpaque(false);
             btn.setBorderPainted(true);
-            btn.setForeground(Color.WHITE);
-            Font btnfont = new Font("SansSerif", Font.BOLD, 22);
+            btn.setForeground(Color.white);
+            Font btnfont = new Font("SansSerif", Font.PLAIN, 22);
             btn.setFont(btnfont);
             btn.addActionListener(this);
         }
@@ -55,6 +57,7 @@ public class MenuDemarrage extends JFrame implements ActionListener{
         // Ajout des boutons au panneau
         boutons.add(btnContinuer);
         boutons.add(btnNouvelle);
+        boutons.add(bntClassement);
         boutons.add(btnQuitter);
 
         fond.add(Box.createVerticalStrut(20));
