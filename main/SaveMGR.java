@@ -60,4 +60,58 @@ public class SaveMGR {
         }
         return data;
     }
+
+
+
+
+    public static void VoirClassement (){
+        try {
+            FileReader fr = new FileReader("classement.dat"); // dans le menu demrrage, consultation du classement
+            BufferedReader br = new BufferedReader(fr);
+            String ligne = "";
+            try {
+                if (fr.read()==-1){ // vide 
+                    System.out.println("eof");
+                }else {
+                    for (int i =0 ; i<5 ; i++){
+                      ligne = br.readLine();
+                    }
+                }
+            } catch(IOException e){
+                System.out.println("erreur de lecture");
+            }
+
+        } catch (IOException e){
+            System.out.println("erreur d'ouverture");
+        }
+    }
+
+
+    public static void EcrireClassement(int score, String pseudo){
+        
+        try {
+            FileWriter fw = new FileWriter("classement.dat");
+            BufferedWriter bw = new BufferedWriter(fw);
+            try {
+                bw.write(pseudo);
+                bw.write(" = ");
+                bw.write(score);
+                bw.newLine();
+            } catch (IOException e){
+                System.out.println("erreur d'ecriture");
+            }
+            try {
+                bw.close();
+            } catch(IOException e){
+                System.out.println("erreur de fermeture");
+            }
+
+        } catch (IOException e){
+            System.out.println("erreur d'ouverture");
+        }
+
 }
+
+
+
+    }

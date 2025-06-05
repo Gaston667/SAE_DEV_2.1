@@ -96,4 +96,9 @@ public class MenuDemarrage extends JFrame implements ActionListener{
 
         return menu.choix;
     }
+
+
+   
+
+
 } 
