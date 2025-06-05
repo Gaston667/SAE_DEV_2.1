@@ -1,21 +1,32 @@
-import javax.swing.*;
 import java.awt.event.*;
+import javax.swing.*;
 
 public class DonjonInfini{
     public static final int TAILLE_PLATEAU = 3; // Taille du plateau de jeu
     public static final int TAILLE_FENETRE = 800; // Taille de la fenêtre de jeu
     public static final String NOM_FENETRE = "Donjon Infini"; // Nom de la fenêtre de jeu
+    public static JFrame win;
     public static void main(String[] args) {
-        int choix = MenuDemarrage.afficherMenu();
-        if (choix == 0){
-            DonjonInfini.LancerLaSauvegarde();
-        }else if (choix == 1) {
-            System.out.println(choix);
-            nouvellePartie();
-        }         
+        int choix;
+        while (true){
+            choix = MenuDemarrage.afficherMenu();
+            if (choix == 0){
+                win = DonjonInfini.LancerLaSauvegarde();
+            }else if (choix == 1) {
+                System.out.println(choix);
+                win = nouvellePartie();
+            }
+            while (win.isVisible()){
+                try {
+                        Thread.sleep(100); // pause pour ne pas saturer le CPU risque de sur chauffe
+                    } catch (InterruptedException e) {
+                        System.out.println("Erreur: "+e);
+                }
+            }
+        }
     }
 
-    public static void nouvellePartie() {
+    public static JFrame nouvellePartie() {
         // Je defini uen var pour la taille du plateau
         int taillePlateau = 3;
         int tailleFen = 800; //Modification Mathis pour afficher toutes la fenetre
@@ -40,7 +51,7 @@ public class DonjonInfini{
             }
         }
 
-        Controleur controleur =new Controleur(hero, plateau, vue);
+        
 
         // Apres je configure la fenêtre
         JFrame fenetre =new JFrame("Donjon Infini");
@@ -48,6 +59,7 @@ public class DonjonInfini{
         fenetre.setResizable(false);
         fenetre.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // permet de bien exécuter la méthode windowClosing
 
+        Controleur controleur =new Controleur(hero, plateau, vue,fenetre);
         // creation de l'écouteur de fenêtre pour la fermeture avec une class anonyme
         // qui va sauvegarder l'état du jeu avant la fermeture de la fenêtre
         // On utilise un WindowAdapter pour ne pas avoir a redéfinir toutes les méthodes de WindowListener
@@ -72,16 +84,17 @@ public class DonjonInfini{
         //fenetre.setContentPane(vue); // Remplace tout le contenu de la fenêtre par vue on verra after. alternative a add(vue) et bien plus propre mais on a aussi le score a afficher
         fenetre.addKeyListener(controleur); // c'est ici qu'on lie le contrôleur a la fenetre 
         fenetre.setVisible(true);
+        return fenetre;
     }
 
-    public static void LancerLaSauvegarde() {
+    public static JFrame LancerLaSauvegarde() {
         // lecture du fichier de sauvegarde
         Object[] data = SaveMGR.chargerJeu();
         // si le fichier de sauvegarde est vide, on lance une nouvelle partie
         if (data[0] == null || data[1] == null || data[2] == null) {
             System.out.println("Aucune sauvegarde trouvée, lancement d'une nouvelle partie.");
             nouvellePartie();
-            return;
+            return null;
         }
         // sinon, on récupère les données de la sauvegarde
         // reconstitution du héros, du plateau et du contrôleur
@@ -100,16 +113,17 @@ public class DonjonInfini{
         }
 
         // on crée le contrôleur
-        Controleur controleur = new Controleur(hero, plateau, vue);
-        controleur.points = score; // on met à jour les points du contrôleur avec ceux de la sauvegarde
-        vue.upPoint(score); // MAJ de point version graphique
+        
+        
 
         // Apres je configure la fenêtre
         JFrame fenetre =new JFrame(NOM_FENETRE);
         fenetre.setSize(TAILLE_FENETRE, TAILLE_FENETRE);
         fenetre.setResizable(false);
         fenetre.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // permet de bien exécuter la méthode windowClosing
-
+        Controleur controleur = new Controleur(hero, plateau, vue,fenetre);
+        controleur.points = score; // on met à jour les points du contrôleur avec ceux de la sauvegarde
+        vue.upPoint(score); // MAJ de point version graphique
         // creation de l'écouteur de fenêtre pour la fermeture avec une class anonyme
         // qui va sauvegarder l'état du jeu avant la fermeture de la fenêtre
         // On utilise un WindowAdapter pour ne pas avoir a redéfinir toutes les méthodes de WindowListener
@@ -133,6 +147,8 @@ public class DonjonInfini{
         fenetre.add(vue); // ajoute la vue a la fenetre (donc le plateau normalment)
         //fenetre.setContentPane(vue); // Remplace tout le contenu de la fenêtre par vue on verra after. alternative a add(vue) et bien plus propre mais on a aussi le score a afficher
         fenetre.addKeyListener(controleur); // c'est ici qu'on lie le contrôleur a la fenetre 
-        fenetre.setVisible(true);     
+        fenetre.setVisible(true);  
+        
+        return fenetre;
     }
 }
