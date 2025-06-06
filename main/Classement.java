@@ -7,7 +7,7 @@ public class Classement extends JFrame {
         setTitle("Classement");
         setSize(300, 200);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // exit on close fermerait le programme et pas que la fenetre
 
         JTextArea textArea = new JTextArea();
         textArea.setEditable(false);

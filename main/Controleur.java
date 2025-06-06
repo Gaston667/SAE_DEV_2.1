@@ -55,11 +55,13 @@ public class Controleur implements KeyListener{
             System.out.println("Score : " + points);
             fenetre.dispose();
 
-            // Demander le pseudo
-        String pseudo = JOptionPane.showInputDialog(null, "Votre pseudo :", "Fin de partie", JOptionPane.PLAIN_MESSAGE);
-        if (pseudo != null && !pseudo.trim().isEmpty()) {
-            ecrireClassement(pseudo, points);      // Enregistrer le score
-            new Classement();                      // Afficher la fenêtre du classement
+            // demander le pseudo
+            JOptionPane optionPane = new JOptionPane("Votre pseudo :", JOptionPane.QUESTION_MESSAGE);
+            String pseudo = (String) optionPane.showInputDialog(null, "Votre pseudo :");
+
+        if (pseudo != null && !pseudo.trim().isEmpty()) { // trim = methode utile pour la propreté du pseudo au lieu d'utiliser une regex, et pseudo vide pas valide
+            ecrireClassement(pseudo, points); // Enregistrer le score
+            new Classement(); // Afficher la fenêtre du classement
         }
             
             //System.exit(0); // ferme le jeu
