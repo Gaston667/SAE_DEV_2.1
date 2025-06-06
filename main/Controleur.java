@@ -1,5 +1,7 @@
 import java.awt.event.*;
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
@@ -56,9 +58,7 @@ public class Controleur implements KeyListener{
             fenetre.dispose();
 
             // demander le pseudo
-            JOptionPane optionPane = new JOptionPane("Votre pseudo :", JOptionPane.QUESTION_MESSAGE);
-            String pseudo = (String) optionPane.showInputDialog(null, "Votre pseudo :");
-
+        String pseudo = JOptionPane.showInputDialog(null, "Votre pseudo :", "Fin de partie", JOptionPane.PLAIN_MESSAGE);
         if (pseudo != null && !pseudo.trim().isEmpty()) { // trim = methode utile pour la propreté du pseudo au lieu d'utiliser une regex, et pseudo vide pas valide
             ecrireClassement(pseudo, points); // Enregistrer le score
             new Classement(); // Afficher la fenêtre du classement
@@ -152,25 +152,68 @@ public class Controleur implements KeyListener{
     @Override
     public void keyTyped(KeyEvent e) {}
 
-    public void ecrireClassement(String pseudo, int score) { // enregistrement score 
+
+    public void ecrireClassement(String pseudo, int score) { 
+    String[] lignes = new String[5]; // pour stocker les 5 meilleurs scores, chaque case est une ligne
+    int nblignes = 0;
+    int scorePosition;
+    String scoreClassement;
+    int scorePrecedent;
+    int positionNvScore = 6; // initailisation par defaut, j'ai choisit 6 car au moins on est sur qu'il n'apparait pas
+
     try {
-        FileWriter fw = new FileWriter("classement.dat", true); // le true permet d'append chaque nouvelle info a la suite
-        BufferedWriter bw = new BufferedWriter(fw);
-        try {    
-            bw.write(pseudo + " = " + score); // format score ex : toto = 1034
-            bw.newLine(); // saut de ligne
-        } catch (IOException e){
-            System.out.println("erreur d'écriture");
+        FileReader fr = new FileReader("classement.dat");
+        BufferedReader br = new BufferedReader(fr);
+        String ligne;
+
+        while ((ligne = br.readLine()) != null && nblignes < 5) { // fichier non vide et a 5 valeurs 
+            lignes[nblignes] = ligne;
+            scorePosition = ligne.lastIndexOf(" = "); // recupere position
+            scoreClassement = ligne.substring(scorePosition + 3); // +3 pour sauter " = "
+            scorePrecedent = Integer.parseInt(scoreClassement);
+
+            if (score >= scorePrecedent && positionNvScore == 6) {
+                positionNvScore = nblignes; // on insère à cette position
+            }
+
+            nblignes++;
         }
-        try {
-            bw.close(); // fermeture
-        } catch (IOException e){
-            System.out.println("erreur de fermeture");
-        }
+
+        br.close();
     } catch (IOException e) {
-        System.out.println("Erreur d'écriture du score.");
+        System.out.println("erreur de lecture");
+    }
+
+    try {
+        FileWriter fw = new FileWriter("classement.dat");
+        BufferedWriter bw = new BufferedWriter(fw);
+
+        int i = 0;
+        boolean aEcrit = false;
+
+        for (int j = 0; j < nblignes && i < 5; j++) {
+            if (j == positionNvScore && !aEcrit) {
+                bw.write(pseudo + " = " + score);
+                bw.newLine();
+                aEcrit = true;
+                i++;
+            }
+
+            if (i < 5) {
+                bw.write(lignes[j]);
+                bw.newLine();
+                i++;
+            }
+        }
+
+        if (!aEcrit && i < 5) { // si il n'y a pas encore 5 scores et que le score n'a pas encore été ajouté :
+            bw.write(pseudo + " = " + score); // ecriture
+            bw.newLine();
+        }
+
+        bw.close();
+    } catch (IOException e) {
+        System.out.println("erreur d'écriture");
     }
 }
-    
-
 }
