@@ -78,6 +78,9 @@ public class MenuDemarrage extends JFrame implements ActionListener{
             dispose();
         } else if (source == btnQuitter) {
             System.exit(0);
+        } else if (source == bntClassement){
+            new Classement();
+
         }
     }
 
@@ -96,4 +99,10 @@ public class MenuDemarrage extends JFrame implements ActionListener{
 
         return menu.choix;
     }
+
+    
+
+   
+
+
 } 

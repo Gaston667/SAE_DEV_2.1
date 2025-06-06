@@ -1,18 +1,30 @@
 import java.awt.event.*;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.FileReader;
+import java.io.BufferedReader;
+
+import javax.swing.*;
+
 public class Controleur implements KeyListener{
     private int xHeros;
     private int yHeros;
     public int points;
+    private final JFrame fenetre;
     private final Heros hero;
     private final Case[][] plateau;
     private final VuePlateau vue;
+    
+    
 
-    public Controleur(Heros h, Case[][] pla, VuePlateau v) { // j'ai ajouté un paramètre points pour actualiser les points dans la vue au démarrage du jeu 
+    public Controleur(Heros h, Case[][] pla, VuePlateau v,JFrame win) { // j'ai ajouté un paramètre points pour actualiser les points dans la vue au démarrage du jeu 
         this.hero = h;
         this.plateau = pla;
         this.vue = v;
         // this.xHeros = 1;
         // this.yHeros = 1;    
+        this.fenetre = win;
         trouverPositionHeros();
         this.points = 0;
     }
@@ -40,13 +52,24 @@ public class Controleur implements KeyListener{
         
         Boolean sedeplacer = this.hero.rencontrer(destination); // déplacement + stockage dans une variable de l'execution de rencontrer pour éviter d'avoir à vérifer que le héros est mort dans le if et dans le else
 
-        // if (this.hero.getValeur() <= 0) {
-        if (this.hero.estMort()) { // Il faut utiliser les fonctions que nous avons creer
-                System.out.println("Game over.");
-                System.out.println("Score : " + points);
-                SaveMGR.supprimerSauvegarde(); // Je surprime la save 
-                System.exit(0); // ferme le jeu
+        if (this.hero.getValeur() <= 0) {
+            System.out.println("Game over.");
+            System.out.println("Score : " + points);
+            fenetre.dispose();
+
+            //Pour le classement, demander le pseudo
+            JOptionPane optionPane = new JOptionPane("Votre pseudo :", JOptionPane.QUESTION_MESSAGE);
+            String pseudo = (String) optionPane.showInputDialog(null, "Votre pseudo :");
+
+            if (pseudo != null && !pseudo.trim().isEmpty()) { // trim = methode utile pour la propreté du pseudo au lieu d'utiliser une regex, et pseudo vide pas valide
+                ecrireClassement(pseudo, points); // Enregistrer le score
+                new Classement(); // Afficher la fenêtre du classement 
+            }
+            
+            //System.exit(0); // ferme le jeu
         }
+
+
 
         if (sedeplacer) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
             
@@ -129,5 +152,71 @@ public class Controleur implements KeyListener{
 
     @Override
     public void keyTyped(KeyEvent e) {}
+
+    
+    public void ecrireClassement(String pseudo, int score) { 
+    String[] lignes = new String[5]; // pour stocker les 5 meilleurs scores, chaque case est une ligne
+    int nblignes = 0;
+    int scorePosition;
+    String scoreClassement;
+    int scorePrecedent;
+    int positionNvScore = 6; // initailisation par defaut, j'ai choisit 6 car au moins on est sur qu'il n'apparait pas
+
+    try {
+        FileReader fr = new FileReader("classement.dat");
+        BufferedReader br = new BufferedReader(fr);
+        String ligne;
+
+        while ((ligne = br.readLine()) != null && nblignes < 5) { // fichier non vide et a 5 valeurs 
+            lignes[nblignes] = ligne;
+            scorePosition = ligne.lastIndexOf(" = "); // recupere position
+            scoreClassement = ligne.substring(scorePosition + 3); // +3 pour sauter " = "
+            scorePrecedent = Integer.parseInt(scoreClassement);
+
+            if (score >= scorePrecedent && positionNvScore == 6) {
+                positionNvScore = nblignes; // on insère à cette position
+            }
+
+            nblignes++;
+        }
+
+        br.close();
+    } catch (IOException e) {
+        System.out.println("erreur de lecture");
+    }
+
+    try {
+        FileWriter fw = new FileWriter("classement.dat");
+        BufferedWriter bw = new BufferedWriter(fw);
+
+        int i = 0;
+        boolean aEcrit = false;
+
+        for (int j = 0; j < nblignes && i < 5; j++) {
+            if (j == positionNvScore && !aEcrit) {
+                bw.write(pseudo + " = " + score);
+                bw.newLine();
+                aEcrit = true;
+                i++;
+            }
+
+            if (i < 5) {
+                bw.write(lignes[j]);
+                bw.newLine();
+                i++;
+            }
+        }
+
+        if (!aEcrit && i < 5) { // si il n'y a pas encore 5 scores et que le score n'a pas encore été ajouté :
+            bw.write(pseudo + " = " + score); // ecriture
+            bw.newLine();
+        }
+
+        bw.close();
+    } catch (IOException e) {
+        System.out.println("erreur d'écriture");
+    }
+}
+
 
 }

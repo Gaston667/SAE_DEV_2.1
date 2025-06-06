@@ -61,6 +61,7 @@ public class SaveMGR {
         return data;
     }
 
+    // Méthode pour supprimer la sauvegarde
     public static void supprimerSauvegarde() {
         File fichier = new File("./saveJeu.dat");
         if (fichier.exists()) {
@@ -71,4 +72,33 @@ public class SaveMGR {
         }
     }
 
+    public static void EcrireClassement(int score, String pseudo){
+        
+        try {
+            FileWriter fw = new FileWriter("classement.dat",true); // true = append, va ecrire a la suite
+            BufferedWriter bw = new BufferedWriter(fw);
+            try {
+                bw.write(pseudo);
+                bw.write(" = ");
+                bw.write(score);
+                bw.newLine();
+            } catch (IOException e){
+                System.out.println("erreur d'ecriture");
+            }
+            try {
+                bw.close();
+            } catch(IOException e){
+                System.out.println("erreur de fermeture");
+            }
+
+        } catch (IOException e){
+            System.out.println("erreur d'ouverture");
+        }
+
+    }
 }
+
+
+
+   
+
