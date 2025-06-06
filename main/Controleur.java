@@ -1,18 +1,24 @@
 import java.awt.event.*;
+import javax.swing.*;
+
 public class Controleur implements KeyListener{
     private int xHeros;
     private int yHeros;
     public int points;
+    private final JFrame fenetre;
     private final Heros hero;
     private final Case[][] plateau;
     private final VuePlateau vue;
+    
+    
 
-    public Controleur(Heros h, Case[][] pla, VuePlateau v) { // j'ai ajouté un paramètre points pour actualiser les points dans la vue au démarrage du jeu 
+    public Controleur(Heros h, Case[][] pla, VuePlateau v,JFrame win) { // j'ai ajouté un paramètre points pour actualiser les points dans la vue au démarrage du jeu 
         this.hero = h;
         this.plateau = pla;
         this.vue = v;
         // this.xHeros = 1;
         // this.yHeros = 1;    
+        this.fenetre = win;
         trouverPositionHeros();
         this.points = 0;
     }
@@ -41,9 +47,15 @@ public class Controleur implements KeyListener{
         Boolean sedeplacer = this.hero.rencontrer(destination); // déplacement + stockage dans une variable de l'execution de rencontrer pour éviter d'avoir à vérifer que le héros est mort dans le if et dans le else
 
         if (this.hero.getValeur() <= 0) {
-                System.out.println("Game over.");
-                System.out.println("Score : " + points);
-                System.exit(0); // ferme le jeu
+            System.out.println("Game over.");
+            System.out.println("Score : " + points);
+            fenetre.dispose();
+
+            
+            //System.exit(0); // ferme le jeu
+            
+            
+            
         }
 
         if (sedeplacer) { // je veux savoir ce que le hero fais en fonction de la case destination si true on se deplace veut dire que case bonus detecter
@@ -127,5 +139,7 @@ public class Controleur implements KeyListener{
 
     @Override
     public void keyTyped(KeyEvent e) {}
+
+    
 
 }
