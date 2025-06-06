@@ -21,6 +21,7 @@ public class VuePlateau extends JPanel{
         JPanel heroPanel=new JPanel();
         heroPanel.setPreferredSize(new Dimension(150,160)); //dimension du panel d'information
         heroPanel.setBorder(BorderFactory.createTitledBorder("Infos Héros")); 
+        heroPanel.setLayout(new GridLayout(3,1));
         
         heroPanel.add(labelPV);
         heroPanel.add(labelArme);
