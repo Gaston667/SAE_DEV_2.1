@@ -1,4 +1,8 @@
 import java.awt.event.*;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 import javax.swing.*;
 
 public class DonjonInfini{
@@ -151,4 +155,17 @@ public class DonjonInfini{
         
         return fenetre;
     }
+
+    public static void EcrireClassement(String pseudo, int score) {
+    try {
+        FileWriter fw = new FileWriter("classement.dat", true); // append = true
+        BufferedWriter bw = new BufferedWriter(fw);
+        bw.write(pseudo + " = " + score);
+        bw.newLine();
+        bw.close();
+    } catch (IOException e) {
+        System.out.println("Erreur d'écriture du score.");
+    }
+}
+
 }

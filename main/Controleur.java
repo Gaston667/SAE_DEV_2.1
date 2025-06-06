@@ -1,4 +1,8 @@
 import java.awt.event.*;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 import javax.swing.*;
 
 public class Controleur implements KeyListener{
@@ -51,6 +55,12 @@ public class Controleur implements KeyListener{
             System.out.println("Score : " + points);
             fenetre.dispose();
 
+            // Demander le pseudo
+        String pseudo = JOptionPane.showInputDialog(null, "Votre pseudo :", "Fin de partie", JOptionPane.PLAIN_MESSAGE);
+        if (pseudo != null && !pseudo.trim().isEmpty()) {
+            ecrireClassement(pseudo, points);      // Enregistrer le score
+            new Classement();                      // Afficher la fenêtre du classement
+        }
             
             //System.exit(0); // ferme le jeu
             
@@ -140,6 +150,17 @@ public class Controleur implements KeyListener{
     @Override
     public void keyTyped(KeyEvent e) {}
 
+    public void ecrireClassement(String pseudo, int score) {
+    try {
+        FileWriter fw = new FileWriter("classement.dat", true);
+        BufferedWriter bw = new BufferedWriter(fw);
+        bw.write(pseudo + " = " + score);
+        bw.newLine();
+        bw.close();
+    } catch (IOException e) {
+        System.out.println("Erreur d'écriture du score.");
+    }
+}
     
 
 }
