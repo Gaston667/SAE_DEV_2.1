@@ -1,13 +1,13 @@
 import java.awt.event.*;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.FileReader;
-import java.io.BufferedReader;
-
 import javax.swing.*;
 
-public class Controleur implements KeyListener{
+/**
+ * Contrôleur du jeu Donjon Infini.
+ * Gère les déplacements du héros, la gestion des points, la détection des collisions,
+ * la mise à jour de la vue et la gestion des événements clavier.
+ */
+public class Controleur implements KeyListener {
+
     private int xHeros;
     private int yHeros;
     public int points;
@@ -18,7 +18,16 @@ public class Controleur implements KeyListener{
     
     
 
-    public Controleur(Heros h, Case[][] pla, VuePlateau v,JFrame win) { // j'ai ajouté un paramètre points pour actualiser les points dans la vue au démarrage du jeu 
+    /**
+     * Crée un contrôleur pour le jeu.
+     * Initialise la position du héros, le plateau, la vue et la fenêtre.
+     *
+     * @param h Le héros à contrôler
+     * @param pla Le plateau de jeu (tableau de cases)
+     * @param v La vue graphique du plateau
+     * @param win La fenêtre principale du jeu
+     */
+    public Controleur(Heros h, Case[][] pla, VuePlateau v, JFrame win) {
         this.hero = h;
         this.plateau = pla;
         this.vue = v;
@@ -29,7 +38,10 @@ public class Controleur implements KeyListener{
         this.points = 0;
     }
 
-    // Seconde parite de la sae 
+    /**
+     * Recherche la position du héros sur le plateau et met à jour les coordonnées internes.
+     * Évite la duplication du héros lors du chargement d'une partie.
+     */
     private void trouverPositionHeros() { // pour eviter la duplication du heros dans le plateau
         for (int i = 0; i < plateau.length; i++) {
             for (int j = 0; j < plateau[i].length; j++) {
@@ -42,7 +54,15 @@ public class Controleur implements KeyListener{
         }
     }
 
-    private  void rencontre(int xNew, int yNew){
+    /**
+     * Gère la rencontre entre le héros et la case cible.
+     * Met à jour le score, la vue, le plateau et la position du héros selon le type de case.
+     * Si le héros meurt, affiche le score final et propose d'enregistrer le pseudo.
+     *
+     * @param xNew Nouvelle abscisse cible sur le plateau
+     * @param yNew Nouvelle ordonnée cible sur le plateau
+     */
+    private void rencontre(int xNew, int yNew){
         // Verifions que les cordonne sont dans les limites (dans le plateau)
         if ((xNew >= 3) || (xNew < 0) || (yNew >= 3) || (yNew < 0)) {
             return;
@@ -62,7 +82,7 @@ public class Controleur implements KeyListener{
             String pseudo = (String) optionPane.showInputDialog(null, "Votre pseudo :");
 
             if (pseudo != null && !pseudo.trim().isEmpty()) { // trim = methode utile pour la propreté du pseudo au lieu d'utiliser une regex, et pseudo vide pas valide
-                ecrireClassement(pseudo, points); // Enregistrer le score
+                SaveMGR.ecrireClassement(pseudo, points); // Enregistrer le score
                 new Classement(); // Afficher la fenêtre du classement 
             }
             
@@ -119,12 +139,23 @@ public class Controleur implements KeyListener{
         
     }
 
+    /**
+     * Gère l'appui sur une touche du clavier (non utilisé ici).
+     *
+     * @param e L'événement de touche pressée
+     */
     @Override
     public void keyPressed(KeyEvent e) {
         
     }
 
 
+    /**
+     * Gère le relâchement d'une touche du clavier.
+     * Déplace le héros si une flèche directionnelle est relâchée.
+     *
+     * @param e L'événement de touche relâchée
+     */
     @Override
     public void keyReleased(KeyEvent e) {
         int key = e.getKeyCode();
@@ -150,73 +181,11 @@ public class Controleur implements KeyListener{
         rencontre(X, Y);       
     }
 
+    /**
+     * Gère la frappe d'une touche du clavier (non utilisé ici).
+     *
+     * @param e L'événement de touche tapée
+     */
     @Override
     public void keyTyped(KeyEvent e) {}
-
-    
-    public void ecrireClassement(String pseudo, int score) { 
-    String[] lignes = new String[5]; // pour stocker les 5 meilleurs scores, chaque case est une ligne
-    int nblignes = 0;
-    int scorePosition;
-    String scoreClassement;
-    int scorePrecedent;
-    int positionNvScore = 6; // initailisation par defaut, j'ai choisit 6 car au moins on est sur qu'il n'apparait pas
-
-    try {
-        FileReader fr = new FileReader("classement.dat");
-        BufferedReader br = new BufferedReader(fr);
-        String ligne;
-
-        while ((ligne = br.readLine()) != null && nblignes < 5) { // fichier non vide et a 5 valeurs 
-            lignes[nblignes] = ligne;
-            scorePosition = ligne.lastIndexOf(" = "); // recupere position
-            scoreClassement = ligne.substring(scorePosition + 3); // +3 pour sauter " = "
-            scorePrecedent = Integer.parseInt(scoreClassement);
-
-            if (score >= scorePrecedent && positionNvScore == 6) {
-                positionNvScore = nblignes; // on insère à cette position
-            }
-
-            nblignes++;
-        }
-
-        br.close();
-    } catch (IOException e) {
-        System.out.println("erreur de lecture");
-    }
-
-    try {
-        FileWriter fw = new FileWriter("classement.dat");
-        BufferedWriter bw = new BufferedWriter(fw);
-
-        int i = 0;
-        boolean aEcrit = false;
-
-        for (int j = 0; j < nblignes && i < 5; j++) {
-            if (j == positionNvScore && !aEcrit) {
-                bw.write(pseudo + " = " + score);
-                bw.newLine();
-                aEcrit = true;
-                i++;
-            }
-
-            if (i < 5) {
-                bw.write(lignes[j]);
-                bw.newLine();
-                i++;
-            }
-        }
-
-        if (!aEcrit && i < 5) { // si il n'y a pas encore 5 scores et que le score n'a pas encore été ajouté :
-            bw.write(pseudo + " = " + score); // ecriture
-            bw.newLine();
-        }
-
-        bw.close();
-    } catch (IOException e) {
-        System.out.println("erreur d'écriture");
-    }
-}
-
-
 }

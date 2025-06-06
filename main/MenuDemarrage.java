@@ -2,6 +2,11 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
+/**
+ * Fenêtre de menu de démarrage du jeu Donjon Infini.
+ * Permet à l'utilisateur de choisir entre continuer une partie, démarrer une nouvelle partie,
+ * afficher le classement ou quitter le jeu.
+ */
 public class MenuDemarrage extends JFrame implements ActionListener{
     private int choix = -1; // 0 = sauvegarde, 1 = nouvelle
     private final JButton btnContinuer;
@@ -9,7 +14,10 @@ public class MenuDemarrage extends JFrame implements ActionListener{
     private final JButton bntClassement;
     private final JButton btnQuitter;
 
-
+    /**
+     * Construit la fenêtre du menu de démarrage avec les boutons d'action.
+     * Initialise le fond, le titre, les boutons et leur style.
+     */
     public MenuDemarrage() {
         this.setSize(400, 500);
         this.setResizable(false);
@@ -65,6 +73,12 @@ public class MenuDemarrage extends JFrame implements ActionListener{
     }
 
 
+    /**
+     * Gère les actions des boutons du menu.
+     * Met à jour le choix de l'utilisateur ou lance l'action correspondante.
+     *
+     * @param e L'événement d'action déclenché par un bouton
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
@@ -84,6 +98,12 @@ public class MenuDemarrage extends JFrame implements ActionListener{
         }
     }
 
+    /**
+     * Affiche le menu de démarrage et attend que l'utilisateur fasse un choix.
+     * La méthode bloque tant que la fenêtre est ouverte.
+     *
+     * @return 0 si l'utilisateur choisit "Continuer", 1 pour "Nouvelle partie"
+     */
     public static int afficherMenu() {
         MenuDemarrage menu = new MenuDemarrage();
         menu.setVisible(true);
@@ -105,4 +125,4 @@ public class MenuDemarrage extends JFrame implements ActionListener{
    
 
 
-} 
+}

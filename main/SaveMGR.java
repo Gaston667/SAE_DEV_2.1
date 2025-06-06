@@ -1,12 +1,21 @@
 import java.io.*;
 
-// Classe de gestion de la sauvegarde
+/**
+ * Classe utilitaire pour la gestion de la sauvegarde et du classement du jeu Donjon Infini.
+ * Permet de sauvegarder, charger et supprimer l'état du jeu, ainsi que de gérer le classement des scores.
+ */
 public class SaveMGR {
 
-    // Nom du fichier de sauvegarde
+    /** Nom du fichier de sauvegarde du jeu. */
     private static final String FICHIER = "./saveJeu.dat";
 
-    // Méthode pour sauvegarder l'état du jeu
+    /**
+     * Sauvegarde l'état du jeu dans un fichier.
+     *
+     * @param heros   Le héros à sauvegarder
+     * @param plateau Le plateau de jeu à sauvegarder
+     * @param score   Le score actuel à sauvegarder
+     */
     public static void sauvegarderJeu(Heros heros, Case[][] plateau, int score) {
         try {
             // Création d'un flux de sortie vers le fichier
@@ -30,7 +39,12 @@ public class SaveMGR {
         }
     }
 
-    // Méthode pour charger l'état du jeu
+    /**
+     * Charge l'état du jeu depuis le fichier de sauvegarde.
+     *
+     * @return Un tableau d'objets contenant le héros, le plateau et le score chargés,
+     *         ou un tableau avec des éléments nuls si la sauvegarde est absente ou corrompue
+     */
     public static Object[] chargerJeu(){
         Object[] data =new Object[3];
         try {
@@ -47,12 +61,9 @@ public class SaveMGR {
                 } catch (IOException e) {
                     // System.out.println("Erreur lors de la fermeture." + e);
                 }
-            } catch (IOException e) {
+            } catch (IOException | ClassNotFoundException e) {
                 // System.out.println("Erreur lors de la lecture." + e);
-            } catch (ClassNotFoundException e) {
-                // System.out.println("Classe non trouvée." + e);
             }
-
         } catch (FileNotFoundException e) {
             System.out.println("Impossible d'ouvrir le fichier." + e);
         } catch (IOException e) {
@@ -61,7 +72,9 @@ public class SaveMGR {
         return data;
     }
 
-    // Méthode pour supprimer la sauvegarde
+    /**
+     * Supprime le fichier de sauvegarde du jeu s'il existe.
+     */
     public static void supprimerSauvegarde() {
         File fichier = new File("./saveJeu.dat");
         if (fichier.exists()) {
@@ -72,33 +85,79 @@ public class SaveMGR {
         }
     }
 
-    public static void EcrireClassement(int score, String pseudo){
-        
+    /**
+     * Écrit un score dans le classement, en l'insérant à la bonne position parmi les 5 meilleurs scores.
+     * Si le classement contient déjà 5 scores, le plus bas est supprimé si besoin.
+     *
+     * @param pseudo Le pseudo du joueur
+     * @param score  Le score à enregistrer
+     */
+    public static void ecrireClassement(String pseudo, int score) { 
+        String[] lignes = new String[5]; // pour stocker les 5 meilleurs scores, chaque case est une ligne
+        int nblignes = 0;
+        int scorePosition;
+        String scoreClassement;
+        int scorePrecedent;
+        int positionNvScore = 6; // initailisation par defaut, j'ai choisit 6 car au moins on est sur qu'il n'apparait pas
+
         try {
-            FileWriter fw = new FileWriter("classement.dat",true); // true = append, va ecrire a la suite
-            BufferedWriter bw = new BufferedWriter(fw);
-            try {
-                bw.write(pseudo);
-                bw.write(" = ");
-                bw.write(score);
-                bw.newLine();
-            } catch (IOException e){
-                System.out.println("erreur d'ecriture");
-            }
-            try {
-                bw.close();
-            } catch(IOException e){
-                System.out.println("erreur de fermeture");
+            FileReader fr = new FileReader("classement.dat");
+            BufferedReader br = new BufferedReader(fr);
+            String ligne;
+
+            while ((ligne = br.readLine()) != null && nblignes < 5) { // fichier non vide et a 5 valeurs 
+                lignes[nblignes] = ligne;
+                scorePosition = ligne.lastIndexOf(" = "); // recupere position
+                scoreClassement = ligne.substring(scorePosition + 3); // +3 pour sauter " = "
+                scorePrecedent = Integer.parseInt(scoreClassement);
+
+                if (score >= scorePrecedent && positionNvScore == 6) {
+                    positionNvScore = nblignes; // on insère à cette position
+                }
+
+                nblignes++;
             }
 
-        } catch (IOException e){
-            System.out.println("erreur d'ouverture");
+            br.close();
+        } catch (IOException e) {
+            System.out.println("erreur de lecture");
         }
 
+        try {
+            FileWriter fw = new FileWriter("classement.dat");
+            BufferedWriter bw = new BufferedWriter(fw);
+
+            int i = 0;
+            boolean aEcrit = false;
+
+            for (int j = 0; j < nblignes && i < 5; j++) {
+                if (j == positionNvScore && !aEcrit) {
+                    bw.write(pseudo + " = " + score);
+                    bw.newLine();
+                    aEcrit = true;
+                    i++;
+                }
+
+                if (i < 5) {
+                    bw.write(lignes[j]);
+                    bw.newLine();
+                    i++;
+                }
+            }
+
+            if (!aEcrit && i < 5) { // si il n'y a pas encore 5 scores et que le score n'a pas encore été ajouté :
+                bw.write(pseudo + " = " + score); // ecriture
+                bw.newLine();
+            }
+
+            bw.close();
+        } catch (IOException e) {
+            System.out.println("erreur d'écriture");
+        }
     }
 }
 
 
 
-   
+
 

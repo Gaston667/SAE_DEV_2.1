@@ -2,7 +2,15 @@ import java.awt.*;
 import javax.swing.*;
 
 
+/**
+ * Panneau affichant les règles du jeu Donjon Infini.
+ * Affiche un texte explicatif sur les objectifs et les commandes du jeu.
+ */
 public class Regle extends JPanel{
+    /**
+     * Construit le panneau des règles du jeu avec un texte explicatif.
+     * Le texte est affiché dans une zone non éditable et adaptée à la taille du panneau.
+     */
     public Regle(){
         super();
         this.setLayout(new BorderLayout());
@@ -17,9 +25,8 @@ public class Regle extends JPanel{
             "Si les PV du héro tombent à 0 la partie est perdue "
         );
 
-        //textRegle.setWrapStyleWord(true);
-        textRegle.setLineWrap(true); //retourne à la ligne quand la ligne dépasse la largeur allouée
-        textRegle.setFocusable(false); //empêche l'utilisateur de modifier le contenu du JTextAera
+        textRegle.setLineWrap(true); // retour à la ligne automatique
+        textRegle.setFocusable(false); // empêche la modification du texte
         textRegle.setOpaque(false); 
         this.add(textRegle,BorderLayout.CENTER);
     }

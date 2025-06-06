@@ -1,16 +1,35 @@
 import java.awt.event.*;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import javax.swing.*;
 
 public class DonjonInfini{
-    public static final int TAILLE_PLATEAU = 3; // Taille du plateau de jeu
-        public static final int LARGEUR_PLATEAU = 1000;
+    /**
+     * Classe principale du jeu Donjon Infini.
+     * Elle gère l'affichage du menu, la création d'une nouvelle partie
+     * ou le chargement d'une partie sauvegardée.
+     *
+     * Le jeu se joue sur un plateau 3x3 avec une interface graphique Swing.
+     * Chaque tour est contrôlé par un écouteur clavier, et la sauvegarde
+     * automatique est déclenchée à la fermeture de la fenêtre.
+     *
+     * Auteur : Diallo
+     */
+    /** Taille du plateau de jeu (nombre de cases par côté). */
+    public static final int TAILLE_PLATEAU = 3;
+
+    /** Largeur de la fenêtre principale en pixels. */
+    public static final int LARGEUR_PLATEAU = 1000;
+
+    /** Hauteur de la fenêtre principale en pixels. */
     public static final int HAUTEUR_PLATEAU = 800;
-    
+
+    /** Nom de la fenêtre principale du jeu. */
     public static final String NOM_FENETRE = "Donjon Infini"; // Nom de la fenêtre de jeu
     public static JFrame win;
+    /**
+     * Méthode principale du programme.
+     * Elle affiche le menu en boucle et attend la fermeture de la fenêtre
+     * de jeu avant de relancer le menu.
+     */
     public static void main(String[] args) {
         int choix;
         while (true){
@@ -31,6 +50,18 @@ public class DonjonInfini{
         }
     }
 
+    /**
+     * Initialise une nouvelle partie :
+     * - Crée un héros
+     * - Génère un plateau 3x3 avec des cases aléatoires
+     * - Place le héros au centre
+     * - Crée la vue graphique et le contrôleur
+     * - Configure la fenêtre de jeu avec écouteur de fermeture
+     *
+     * Retourne la fenêtre Swing affichée.
+     *
+     * @return JFrame contenant la partie
+     */
     public static JFrame nouvellePartie() {
         // Je defini uen var pour la taille du plateau
         int taillePlateau = 3;
@@ -77,7 +108,7 @@ public class DonjonInfini{
                 //System.out.println("Sauvegarde de l'état du jeu...");
                 SaveMGR.sauvegarderJeu(hero, plateau, controleur.points); // Sauvegarde de l'état du jeu avant la fermeture de la fenêtre
                 //System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
-                //System.exit(0); // je quitte le programme
+                //System.exit(0)cls // je quitte le programme
             }
         };
 
@@ -92,6 +123,15 @@ public class DonjonInfini{
         return fenetre;
     }
 
+    /**
+     * Tente de charger une partie depuis un fichier de sauvegarde.
+     * Si les données sont incomplètes, une nouvelle partie est lancée.
+     *
+     * Restaure le héros, le plateau et le score, puis configure l'affichage
+     * et les écouteurs comme pour une nouvelle partie.
+     *
+     * @return JFrame contenant la partie chargée, ou null si une nouvelle a été lancée
+     */
     public static JFrame LancerLaSauvegarde() {
         // lecture du fichier de sauvegarde
         Object[] data = SaveMGR.chargerJeu();
@@ -156,17 +196,4 @@ public class DonjonInfini{
         
         return fenetre;
     }
-
-    public static void EcrireClassement(String pseudo, int score) {
-    try {
-        FileWriter fw = new FileWriter("classement.dat", true); // append = true
-        BufferedWriter bw = new BufferedWriter(fw);
-        bw.write(pseudo + " = " + score);
-        bw.newLine();
-        bw.close();
-    } catch (IOException e) {
-        System.out.println("Erreur d'écriture du score.");
-    }
-}
-
 }
