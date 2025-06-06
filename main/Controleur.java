@@ -40,9 +40,11 @@ public class Controleur implements KeyListener{
         
         Boolean sedeplacer = this.hero.rencontrer(destination); // déplacement + stockage dans une variable de l'execution de rencontrer pour éviter d'avoir à vérifer que le héros est mort dans le if et dans le else
 
-        if (this.hero.getValeur() <= 0) {
+        // if (this.hero.getValeur() <= 0) {
+        if (this.hero.estMort()) { // Il faut utiliser les fonctions que nous avons creer
                 System.out.println("Game over.");
                 System.out.println("Score : " + points);
+                SaveMGR.supprimerSauvegarde(); // Je surprime la save 
                 System.exit(0); // ferme le jeu
         }
 

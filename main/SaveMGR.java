@@ -45,19 +45,30 @@ public class SaveMGR {
                 try {
                     ois.close();
                 } catch (IOException e) {
-                    System.out.println("Erreur lors de la fermeture." + e);
+                    // System.out.println("Erreur lors de la fermeture." + e);
                 }
             } catch (IOException e) {
-                System.out.println("Erreur lors de la lecture." + e);
+                // System.out.println("Erreur lors de la lecture." + e);
             } catch (ClassNotFoundException e) {
-                System.out.println("Classe non trouvée." + e);
+                // System.out.println("Classe non trouvée." + e);
             }
 
         } catch (FileNotFoundException e) {
             System.out.println("Impossible d'ouvrir le fichier." + e);
         } catch (IOException e) {
-            System.out.println("Erreur d'entrée/sortie." + e);
+            // System.out.println("Erreur d'entrée/sortie." + e);
         }
         return data;
     }
+
+    public static void supprimerSauvegarde() {
+        File fichier = new File("./saveJeu.dat");
+        if (fichier.exists()) {
+            fichier.delete();
+            System.out.println("Sauvegarde supprimée.");
+        }else{
+            // System.out.println("Erreur de la suppression");
+        }
+    }
+
 }

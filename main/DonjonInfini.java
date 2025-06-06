@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.event.*;
+import javax.swing.*;
 
 public class DonjonInfini{
     public static final int TAILLE_PLATEAU = 3; // Taille du plateau de jeu
@@ -55,12 +55,12 @@ public class DonjonInfini{
         WindowAdapter ecouteurFenetre = new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e){
-                System.out.println("fermeture de la fenetre");
+                //System.out.println("fermeture de la fenetre");
                 fenetre.dispose();
-                System.out.println("Sauvegarde de l'état du jeu...");
+                //System.out.println("Sauvegarde de l'état du jeu...");
                 SaveMGR.sauvegarderJeu(hero, plateau, controleur.points); // Sauvegarde de l'état du jeu avant la fermeture de la fenêtre
-                System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
-                System.exit(0); // je quitte le programme
+                //System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
+                //System.exit(0); // je quitte le programme
             }
         };
 
@@ -80,7 +80,7 @@ public class DonjonInfini{
         // si le fichier de sauvegarde est vide, on lance une nouvelle partie
         if (data[0] == null || data[1] == null || data[2] == null) {
             System.out.println("Aucune sauvegarde trouvée, lancement d'une nouvelle partie.");
-            nouvellePartie();
+            DonjonInfini.nouvellePartie();
             return;
         }
         // sinon, on récupère les données de la sauvegarde
@@ -88,8 +88,8 @@ public class DonjonInfini{
         Heros hero = (Heros) data[0];
         Case[][] plateau = (Case[][]) data[1];
         int score = (int) data[2];
-        System.out.println("Sauvegarde trouvée, chargement de la partie...");
-        System.out.println("Score: " + score);
+        //System.out.println("Sauvegarde trouvée, chargement de la partie...");
+        //System.out.println("Score: " + score);
 
         // on crée et on met à jour la vue
         VuePlateau vue = new VuePlateau();
@@ -117,11 +117,11 @@ public class DonjonInfini{
         WindowAdapter ecouteurFenetre = new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e){
-                System.out.println("fermeture de la fenetre");
+                //System.out.println("fermeture de la fenetre");
                 fenetre.dispose();
-                System.out.println("Sauvegarde de l'état du jeu...");
+                //System.out.println("Sauvegarde de l'état du jeu...");
                 SaveMGR.sauvegarderJeu(hero, plateau, controleur.points); // Sauvegarde de l'état du jeu avant la fermeture de la fenêtre
-                System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
+                //System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
                 System.exit(0); // je quitte le programme
             }
         };
