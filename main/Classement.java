@@ -1,0 +1,36 @@
+import javax.swing.*;
+import java.io.*;
+
+public class Classement extends JFrame {
+
+    public Classement() {
+        setTitle("Classement");
+        setSize(300, 200);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JTextArea textArea = new JTextArea();
+        textArea.setEditable(false);
+
+        try {
+            FileReader fr = new FileReader("classement.dat");
+            BufferedReader br = new BufferedReader(fr);
+            String ligne;
+            int i = 0;
+            while ((ligne = br.readLine()) != null && i < 5) { // si le fichier n'est pas vide (methode readline) et qu'on n'a pas lu 5 lignes on fait : 
+                textArea.append((i + 1) + ". " + ligne + "\n"); 
+                i++;
+            }
+            br.close();
+            if (i == 0) {
+                textArea.setText("Aucun score enregistré.");
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur de lecture du fichier.");
+        }
+
+         add(new JScrollPane(textArea));
+        setVisible(true);
+    }
+}
+

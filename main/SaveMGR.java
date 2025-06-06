@@ -1,4 +1,6 @@
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 // Classe de gestion de la sauvegarde
 public class SaveMGR {
@@ -63,34 +65,10 @@ public class SaveMGR {
 
 
 
-
-    public static void VoirClassement (){
-        try {
-            FileReader fr = new FileReader("classement.dat"); // dans le menu demrrage, consultation du classement
-            BufferedReader br = new BufferedReader(fr);
-            String ligne = "";
-            try {
-                if (fr.read()==-1){ // vide 
-                    System.out.println("eof");
-                }else {
-                    for (int i =0 ; i<5 ; i++){
-                      ligne = br.readLine();
-                    }
-                }
-            } catch(IOException e){
-                System.out.println("erreur de lecture");
-            }
-
-        } catch (IOException e){
-            System.out.println("erreur d'ouverture");
-        }
-    }
-
-
     public static void EcrireClassement(int score, String pseudo){
         
         try {
-            FileWriter fw = new FileWriter("classement.dat");
+            FileWriter fw = new FileWriter("classement.dat",true); // true = append, va ecrire a la suite
             BufferedWriter bw = new BufferedWriter(fw);
             try {
                 bw.write(pseudo);
