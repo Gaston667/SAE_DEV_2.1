@@ -150,13 +150,21 @@ public class Controleur implements KeyListener{
     @Override
     public void keyTyped(KeyEvent e) {}
 
-    public void ecrireClassement(String pseudo, int score) {
+    public void ecrireClassement(String pseudo, int score) { // enregistrement score 
     try {
-        FileWriter fw = new FileWriter("classement.dat", true);
+        FileWriter fw = new FileWriter("classement.dat", true); // le true permet d'append chaque nouvelle info a la suite
         BufferedWriter bw = new BufferedWriter(fw);
-        bw.write(pseudo + " = " + score);
-        bw.newLine();
-        bw.close();
+        try {    
+            bw.write(pseudo + " = " + score); // format score ex : toto = 1034
+            bw.newLine(); // saut de ligne
+        } catch (IOException e){
+            System.out.println("erreur d'écriture");
+        }
+        try {
+            bw.close(); // fermeture
+        } catch (IOException e){
+            System.out.println("erreur de fermeture");
+        }
     } catch (IOException e) {
         System.out.println("Erreur d'écriture du score.");
     }
