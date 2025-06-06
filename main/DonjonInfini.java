@@ -2,12 +2,13 @@ import java.awt.event.*;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-
 import javax.swing.*;
 
 public class DonjonInfini{
     public static final int TAILLE_PLATEAU = 3; // Taille du plateau de jeu
-    public static final int TAILLE_FENETRE = 800; // Taille de la fenêtre de jeu
+        public static final int LARGEUR_PLATEAU = 1000;
+    public static final int HAUTEUR_PLATEAU = 800;
+    
     public static final String NOM_FENETRE = "Donjon Infini"; // Nom de la fenêtre de jeu
     public static JFrame win;
     public static void main(String[] args) {
@@ -59,7 +60,7 @@ public class DonjonInfini{
 
         // Apres je configure la fenêtre
         JFrame fenetre =new JFrame("Donjon Infini");
-        fenetre.setSize(tailleFen, tailleFen);
+        fenetre.setSize(LARGEUR_PLATEAU, HAUTEUR_PLATEAU);
         fenetre.setResizable(false);
         fenetre.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // permet de bien exécuter la méthode windowClosing
 
@@ -122,7 +123,7 @@ public class DonjonInfini{
 
         // Apres je configure la fenêtre
         JFrame fenetre =new JFrame(NOM_FENETRE);
-        fenetre.setSize(TAILLE_FENETRE, TAILLE_FENETRE);
+        fenetre.setSize(LARGEUR_PLATEAU, HAUTEUR_PLATEAU);
         fenetre.setResizable(false);
         fenetre.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // permet de bien exécuter la méthode windowClosing
         Controleur controleur = new Controleur(hero, plateau, vue,fenetre);

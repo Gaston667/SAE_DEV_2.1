@@ -18,13 +18,22 @@ public class VuePlateau extends JPanel{
         labelArme=new JLabel("Arme : ?");
         labelScore=new JLabel ("Score : 0");
         
-        JPanel infoPanel=new JPanel();
-        infoPanel.setPreferredSize(new Dimension(150,160)); //dimension du panel d'information
-        infoPanel.setBorder(BorderFactory.createTitledBorder("Infos Héros")); 
+        JPanel heroPanel=new JPanel();
+        heroPanel.setPreferredSize(new Dimension(150,160)); //dimension du panel d'information
+        heroPanel.setBorder(BorderFactory.createTitledBorder("Infos Héros")); 
+        heroPanel.setLayout(new GridLayout(3,1));
         
-        infoPanel.add(labelPV);
-        infoPanel.add(labelArme);
-        infoPanel.add(labelScore);
+        heroPanel.add(labelPV);
+        heroPanel.add(labelArme);
+        heroPanel.add(labelScore);
+
+
+        Regle reglePanel = new Regle();
+
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS)); //affiche le infoPanel et le reglePanel l'un en dessous de l'autre
+        infoPanel.add(heroPanel);
+        infoPanel.add(reglePanel);
         
         // initialisation de la grille du donjon
         JPanel gridPanel=new JPanel(new GridLayout(3,3));

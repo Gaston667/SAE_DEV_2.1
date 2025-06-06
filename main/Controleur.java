@@ -1,9 +1,10 @@
 import java.awt.event.*;
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.FileWriter;
 
 import javax.swing.*;
 
@@ -58,7 +59,9 @@ public class Controleur implements KeyListener{
             fenetre.dispose();
 
             // demander le pseudo
-        String pseudo = JOptionPane.showInputDialog(null, "Votre pseudo :", "Fin de partie", JOptionPane.PLAIN_MESSAGE);
+            JOptionPane optionPane = new JOptionPane("Votre pseudo :", JOptionPane.QUESTION_MESSAGE);
+            String pseudo = (String) optionPane.showInputDialog(null, "Votre pseudo :");
+
         if (pseudo != null && !pseudo.trim().isEmpty()) { // trim = methode utile pour la propreté du pseudo au lieu d'utiliser une regex, et pseudo vide pas valide
             ecrireClassement(pseudo, points); // Enregistrer le score
             new Classement(); // Afficher la fenêtre du classement
@@ -152,7 +155,7 @@ public class Controleur implements KeyListener{
     @Override
     public void keyTyped(KeyEvent e) {}
 
-
+    
     public void ecrireClassement(String pseudo, int score) { 
     String[] lignes = new String[5]; // pour stocker les 5 meilleurs scores, chaque case est une ligne
     int nblignes = 0;
@@ -216,4 +219,6 @@ public class Controleur implements KeyListener{
         System.out.println("erreur d'écriture");
     }
 }
+
+
 }
