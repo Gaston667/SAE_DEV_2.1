@@ -33,6 +33,12 @@ public class DonjonInfini{
     public static void main(String[] args) {
         int choix;
         while (true){
+            try {
+                Thread.sleep(100); // pause pour ne pas saturer le CPU risque de sur chauffe
+            } catch (InterruptedException e) {
+                System.out.println("Erreur: "+e);
+            }
+            
             choix = MenuDemarrage.afficherMenu();
             if (choix == 0){
                 win = DonjonInfini.LancerLaSauvegarde();
