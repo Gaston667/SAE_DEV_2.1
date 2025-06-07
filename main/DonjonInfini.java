@@ -108,7 +108,7 @@ public class DonjonInfini{
                 //System.out.println("Sauvegarde de l'état du jeu...");
                 SaveMGR.sauvegarderJeu(hero, plateau, controleur.points); // Sauvegarde de l'état du jeu avant la fermeture de la fenêtre
                 //System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
-                //System.exit(0)cls // je quitte le programme
+                System.exit(0); // je quitte le programme
             }
         };
 
