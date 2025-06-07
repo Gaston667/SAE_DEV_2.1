@@ -33,6 +33,11 @@ public class DonjonInfini{
     public static void main(String[] args) {
         int choix;
         while (true){
+            try {
+                Thread.sleep(100); // pause pour ne pas saturer le CPU risque de sur chauffe
+            } catch (InterruptedException e) {
+                System.out.println("Erreur: "+e);
+            }
             choix = MenuDemarrage.afficherMenu();
             if (choix == 0){
                 win = DonjonInfini.LancerLaSauvegarde();
@@ -108,7 +113,7 @@ public class DonjonInfini{
                 //System.out.println("Sauvegarde de l'état du jeu...");
                 SaveMGR.sauvegarderJeu(hero, plateau, controleur.points); // Sauvegarde de l'état du jeu avant la fermeture de la fenêtre
                 //System.out.println("Fenêtre fermée, jeu sauvegardé. Fermeture du programme.");
-                //System.exit(0)cls // je quitte le programme
+                System.exit(0); // je quitte le programme
             }
         };
 
