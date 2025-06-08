@@ -10,6 +10,9 @@ public abstract class Case implements Serializable {
     /** Valeur associée à la case (ex : points, puissance, etc.). */
     protected int valeur;
 
+
+    protected boolean mystere;
+
     /**
      * Retourne le label de la case pour l'affichage.
      * Doit être implémenté par chaque sous-classe.
@@ -34,6 +37,18 @@ public abstract class Case implements Serializable {
         return valeur;
     }
 
+    public boolean getMystere(){
+        return mystere;
+    }
+
+    /*public void setMystere(boolean b){
+        this.mystere = b;
+    }*/
+
+    protected static boolean genererMystere(){
+        return (new Random().nextFloat()) <= 0.05;
+    }
+
     /**
      * Génère une nouvelle case aléatoire parmi Or, Potion, Arme ou Monstre.
      * Les probabilités sont : Or (20%), Potion (12,5%), Arme (17,5%), Monstre (50%).
@@ -42,7 +57,7 @@ public abstract class Case implements Serializable {
     public static Case newRandomCase(){ 
         double r = new Random().nextDouble(); 
         if (r<0.20){
-            return new Or();
+            return new Or(true);
         }
         if (r<0.325){
             return new Potion();

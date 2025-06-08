@@ -14,7 +14,12 @@ public class Arme extends CaseBonus {
      * Construit une arme avec une puissance aléatoire entre 10 et 30.
      */
     public Arme() {
-        pv = new Random().nextInt(21) + 10;
+        if (genererMystere()){
+            this.mystere=true;
+            this.pv = (new Random().nextInt(21)+10)*2;
+        }else{
+            pv = new Random().nextInt(21) + 10;
+        }  
     }
 
     /**

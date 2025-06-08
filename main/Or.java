@@ -7,8 +7,14 @@ public class Or extends CaseBonus{
     /**
      * Construit une case Or avec une valeur par défaut de 25.
      */
-    public Or(){
-        this.valeur = 25;
+    public Or(boolean dropMonstre){     //ajout booleen lors de la mort d'un monstre pour qu'une case mystère n'apparaisse pas
+
+        if (genererMystere() && dropMonstre){
+            this.mystere = true;
+            this.valeur = 50;
+        }else{
+            this.valeur = 25;
+        }
     }
 
     /**

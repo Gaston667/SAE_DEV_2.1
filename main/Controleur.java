@@ -124,7 +124,7 @@ public class Controleur implements KeyListener {
                 vue.update(plateau[yNew][xNew],yNew,xNew);
                 vue.update(plateau[this.yHeros][this.xHeros],this.yHeros,this.xHeros);
             } else if (destination instanceof Monstre && destination.getValeur() <= 0){
-                Or newCaseOr = new Or();
+                Or newCaseOr = new Or(false);       //ajout booleen lors de la mort d'un monstre pour qu'une case mystère n'apparaisse pas
                 Monstre caseDuMonstre = (Monstre) plateau[yNew][xNew];
 
                 newCaseOr.setOr(caseDuMonstre.dropOr());

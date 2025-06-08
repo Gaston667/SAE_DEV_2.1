@@ -22,10 +22,14 @@ public class Regle extends JPanel{
             "Utiliser les flèches pour déplacer le héro\n\n"+
             "Tuer des monstres pour gagner de l'or\n\n" + 
             "Ramasser l'or, les potions et les armes pour gagner des points\n\n" +
+            "Des cases mystères peuvent apparaitre qui peuvent apporter : \n" + 
+            "- un bonus, des Potions, Arme ou sac d'Or qui ont des valeurs jusqu'à 2 fois supérieur aux cases normal\n"+
+            "- un malus, des monstres qui ont jusqu'à 2 fois plus de PV que les monstres normaux\n\n"+
             "Si les PV du héro tombent à 0 la partie est perdue "
         );
 
         textRegle.setLineWrap(true); // retour à la ligne automatique
+        textRegle.setWrapStyleWord(true); //retour à la ligne pour les mots que ne tiennent pas entièrement sur la ligne précédente
         textRegle.setFocusable(false); // empêche la modification du texte
         textRegle.setOpaque(false); 
         this.add(textRegle,BorderLayout.CENTER);

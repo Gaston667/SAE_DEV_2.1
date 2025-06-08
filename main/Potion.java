@@ -10,7 +10,12 @@ public class Potion extends CaseBonus{
      * Construit une potion avec une valeur aléatoire entre 20 et 50 points de vie.
      */
     public Potion(){
-        this.valeur = new Random().nextInt(31)+20;
+        if (genererMystere()){
+            this.mystere=true;
+            this.valeur = (new Random().nextInt(31)+20)*2;
+        }else{
+            this.valeur = new Random().nextInt(31)+20;
+        }
     }
 
     /**

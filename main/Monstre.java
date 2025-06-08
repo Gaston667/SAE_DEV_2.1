@@ -12,7 +12,12 @@ public class Monstre extends Case {
      * Construit un monstre avec un nombre de points de vie aléatoire entre 10 et 35.
      */
     public Monstre(){
-        this.pv = new Random().nextInt(26)+10;
+        if (genererMystere()){
+            this.mystere = true;
+            this.pv = (new Random().nextInt(26)+10)*2;
+        }else{
+            this.pv = new Random().nextInt(26)+10;
+        }
         this.valeur = pv;
     }
 

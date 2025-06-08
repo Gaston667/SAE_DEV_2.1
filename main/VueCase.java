@@ -32,13 +32,19 @@ public class VueCase extends JPanel{
     public void setCase(Case c){
         String s = c.getLabel();
         // Utilise la bonne fonction selon le type de case pour afficher les PV / la valeur de celle-ci
-        if (s.equals("Heros") || s.equals("Monstre") || s.equals("Arme")){
-            labelValeur.setText(c.getLabelPv());
-        } else {
-            labelValeur.setText(String.valueOf(c.getValeur()));
+        if (c.getMystere()){
+            this.img = Toolkit.getDefaultToolkit().getImage("../assets/images/mystere.png");
+            labelValeur.setText("");
+            
+        }else{
+            if (s.equals("Heros") || s.equals("Monstre") || s.equals("Arme")){
+                labelValeur.setText(c.getLabelPv());
+            } else {
+                labelValeur.setText(String.valueOf(c.getValeur()));
+            }
+            labelValeur.setForeground(Color.RED);
+            this.img = Toolkit.getDefaultToolkit().getImage("../assets/images/" + s + ".png");
         }
-        labelValeur.setForeground(Color.RED);
-        this.img = Toolkit.getDefaultToolkit().getImage("../assets/images/" + c.getLabel() + ".png");
         repaint();
     }
 
