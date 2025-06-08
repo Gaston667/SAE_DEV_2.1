@@ -75,8 +75,9 @@ public class Heros extends Case implements Serializable {
             if(this.arme == null){
                 // Donc il  subit les dégâts
                 int degats = m.getValeur();
-                this.pv -= degats;
                 m.subiDegats(this.pv);
+                this.pv -= degats;
+                
                 //System.out.println("haha pas d'arme ! Le héros prend " + m.getValeur() + " dégâts.\n");
 
                 // Vue que on le verifie aussi dans le cotroleur je sais pas trop ça fais du code en plus
