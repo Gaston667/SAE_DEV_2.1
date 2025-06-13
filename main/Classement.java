@@ -43,7 +43,7 @@ public class Classement extends JFrame {
                 // System.out.println("pb de fermeture");
             }
                 if (i == 0) {
-                    // textArea.setText("Aucun score enregistré.");
+                     textArea.setText("Aucun score enregistré.");
                 }
         } catch (IOException e) {
             // System.out.println("Erreur d'ouverture du fichier.");
