@@ -85,8 +85,11 @@ public class Controleur implements KeyListener {
                 SaveMGR.ecrireClassement(pseudo, points); // Enregistrer le score
                 new Classement(); // Afficher la fenêtre du classement 
             }
-            
-            //System.exit(0); // ferme le jeu
+            if (DonjonInfini.estContiner) {
+                SaveMGR.supprimerSauvegarde();
+            }
+           
+            System.exit(0); // ferme le jeu proprement
         }
 
 

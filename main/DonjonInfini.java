@@ -25,6 +25,8 @@ public class DonjonInfini{
     /** Nom de la fenêtre principale du jeu. */
     public static final String NOM_FENETRE = "Donjon Infini"; // Nom de la fenêtre de jeu
     public static JFrame win;
+    /** Variable qui permet de biensuprimer la savegarde qpres lq ;ort du hero  si c une acienne partie */
+    public static boolean estContiner;
     /**
      * Méthode principale du programme.
      * Elle affiche le menu en boucle et attend la fermeture de la fenêtre
@@ -70,6 +72,7 @@ public class DonjonInfini{
      * @return JFrame contenant la partie
      */
     public static JFrame nouvellePartie() {
+        DonjonInfini.estContiner = false;
         // Je defini uen var pour la taille du plateau
         int taillePlateau = 3;
         int tailleFen = 800; //Modification Mathis pour afficher toutes la fenetre
@@ -140,6 +143,7 @@ public class DonjonInfini{
      * @return JFrame contenant la partie chargée, ou null si une nouvelle a été lancée
      */
     public static JFrame LancerLaSauvegarde() {
+        DonjonInfini.estContiner = true;
         // lecture du fichier de sauvegarde
         Object[] data = SaveMGR.chargerJeu();
         // si le fichier de sauvegarde est vide, on lance une nouvelle partie
@@ -153,7 +157,7 @@ public class DonjonInfini{
         Heros hero = (Heros) data[0];
         Case[][] plateau = (Case[][]) data[1];
         int score = (int) data[2];
-        //System.out.println("Sauvegarde trouvée, chargement de la partie...");
+        System.out.println("Sauvegarde trouvée, chargement de la partie...");
         //System.out.println("Score: " + score);
 
         // on crée et on met à jour la vue
@@ -164,8 +168,7 @@ public class DonjonInfini{
             }
         }
 
-        // on crée le contrôleur
-        
+               
         
 
         // Apres je configure la fenêtre
