@@ -43,5 +43,6 @@ Projet réalisé en BUT Informatique – année 1, dans le cadre d’une Situati
 
 ## Technologies
 
-- Langage : selon le projet (Java, Python, ou autre)  
-- Exécution : application console ou graphique selon l’implémentation
+- Langage : selon le projet (ava  
+- Exécution : graphique
+
